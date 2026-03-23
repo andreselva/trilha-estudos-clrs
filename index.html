@@ -1,0 +1,1972 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Estruturas de Dados e Algoritmos — Edição Aprofundada v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0e14;
+    --bg2: #12151f;
+    --bg3: #1a1f2e;
+    --accent: #e8c547;
+    --accent2: #5b9cf6;
+    --accent3: #f56565;
+    --accent4: #68d391;
+    --accent5: #d69cfa;
+    --text: #dfe5f0;
+    --text-muted: #8694a8;
+    --border: #252d40;
+    --shadow: 0 20px 50px rgba(0,0,0,.35);
+    --code-bg: #080a10;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.85;
+    font-size: 17px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0c0e14 0%, #151a30 45%, #0c0e14 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 90px 28px 62px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(91,156,246,.12), transparent 35%),
+                radial-gradient(circle at 80% 30%, rgba(232,197,71,.08), transparent 35%);
+  }
+  .hero > * { position: relative; }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent2);
+    font-size: 12px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 5.5vw, 62px);
+    line-height: 1.08;
+    margin-bottom: 18px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p { max-width: 860px; margin: 0 auto; color: var(--text-muted); font-size: 18px; }
+  .hero-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-meta span {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.03);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 34px 22px 80px;
+  }
+  .toc {
+    position: sticky; top: 16px; align-self: start;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 24px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 32px); overflow: auto;
+  }
+  .toc-title {
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase; letter-spacing: 2px;
+    color: var(--accent); font-size: 12px; margin-bottom: 12px;
+  }
+  .toc p { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
+  .toc ol { padding-left: 18px; }
+  .toc li { margin-bottom: 7px; }
+  .toc a { color: var(--text-muted); text-decoration: none; transition: color .15s; font-size: 14px; }
+  .toc a:hover { color: var(--accent2); }
+  .toc .toc-section { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; margin-top: 14px; margin-bottom: 4px; display: block; }
+  main { min-width: 0; }
+  section { padding: 36px 0 18px; border-bottom: 1px solid rgba(255,255,255,.05); }
+  .section-label { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 3px; color: var(--accent2); font-size: 11px; margin-bottom: 10px; }
+  h2 { font-size: clamp(26px, 3.5vw, 40px); line-height: 1.15; margin-bottom: 20px; }
+  h2 .num { color: var(--accent); font-size: .65em; margin-right: 10px; }
+  h3 { margin: 30px 0 12px; color: var(--accent); font-size: 22px; }
+  h4 { margin: 20px 0 8px; color: var(--accent2); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 1px; font-size: 12px; }
+  p { margin-bottom: 16px; }
+  ul, ol { margin: 12px 0 18px 24px; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--accent); font-weight: 600; }
+  em { color: var(--accent5); }
+  .lesson-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 28px; box-shadow: var(--shadow); }
+  .grid-two, .grid-three { display: grid; gap: 18px; margin: 22px 0; }
+  .grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mini-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .callout { border-left: 4px solid; border-radius: 8px; padding: 18px 20px; margin: 22px 0; background: rgba(255,255,255,.03); }
+  .callout-title { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; margin-bottom: 8px; }
+  .world { border-color: var(--accent4); background: rgba(104,211,145,.08); }
+  .world .callout-title { color: var(--accent4); }
+  .tip { border-color: var(--accent); background: rgba(232,197,71,.08); }
+  .tip .callout-title { color: var(--accent); }
+  .danger { border-color: var(--accent3); background: rgba(245,101,101,.08); }
+  .danger .callout-title { color: var(--accent3); }
+  .theorem { border-color: var(--accent2); background: rgba(91,156,246,.08); }
+  .theorem .callout-title { color: var(--accent2); }
+  .deep { border-color: var(--accent5); background: rgba(214,156,250,.08); }
+  .deep .callout-title { color: var(--accent5); }
+  .diagram { background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin: 24px 0; }
+  .diagram-title { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 2px; color: var(--accent2); font-size: 11px; margin-bottom: 10px; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 10px; color: var(--text-muted); font-size: 13px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .swatch { width: 12px; height: 12px; border-radius: 999px; display: inline-block; border: 1px solid rgba(255,255,255,.2); }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 24px; overflow: hidden; border-radius: 10px; border: 1px solid var(--border); }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: rgba(91,156,246,.12); font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent2); }
+  tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 22px 20px; overflow-x: auto; margin: 18px 0 22px; position: relative; }
+  pre::before { content: attr(data-lang); position: absolute; right: 12px; top: 8px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #d6deeb; }
+  p code, li code { background: rgba(91,156,246,.12); padding: 2px 7px; border-radius: 5px; font-size: 14px; }
+  .trace { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin: 18px 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 2; }
+  .trace-title { color: var(--accent5); text-transform: uppercase; letter-spacing: 2px; font-size: 11px; margin-bottom: 10px; display: block; }
+  .trace .step { color: var(--accent4); }
+  .trace .highlight { color: var(--accent); font-weight: 600; }
+  .trace .dim { color: var(--text-muted); }
+  .exercise-box { margin-top: 26px; border-top: 1px dashed rgba(255,255,255,.15); padding-top: 22px; }
+  .exercise-title { color: var(--accent4); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; margin-bottom: 12px; }
+  .question { background: rgba(255,255,255,.02); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .answers { margin-top: 10px; display: grid; gap: 10px; }
+  .option { display: block; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer; background: rgba(255,255,255,.02); transition: transform .15s, border-color .15s, background .15s; }
+  .option:hover { transform: translateY(-1px); border-color: var(--accent2); }
+  .option input { margin-right: 10px; }
+  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 14px; display: none; }
+  .feedback.ok { display: block; background: rgba(104,211,145,.14); color: #d9ffe8; }
+  .feedback.err { display: block; background: rgba(245,101,101,.14); color: #ffe0e0; }
+  .quiz-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  .btn { border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--text); padding: 10px 14px; border-radius: 999px; cursor: pointer; font-size: 14px; }
+  .btn.primary { background: rgba(91,156,246,.16); border-color: rgba(91,156,246,.45); }
+  .complexity-table td:nth-child(2), .complexity-table td:nth-child(3), .complexity-table td:nth-child(4) { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  footer { color: var(--text-muted); text-align: center; padding: 28px; border-top: 1px solid var(--border); font-size: 14px; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } .toc { position: relative; top: 0; max-height: none; } }
+  @media (max-width: 820px) { .grid-two, .grid-three { grid-template-columns: 1fr; } .lesson-card { padding: 20px; } }
+</style></head><body>
+<section class="hero">
+  <div class="hero-tag">estruturas de dados • algoritmos • CLRS • edição aprofundada</div>
+  <h1>Algoritmos & Estruturas de Dados</h1>
+  <p>Material reescrito com profundidade técnica real, traces passo a passo, exemplos de sistemas em produção, exercícios sofisticados e ordem progressiva por pré-requisitos. Voltado para quem já programa e quer entender o "porquê" por trás de cada decisão.</p>
+  <div class="hero-meta">
+    <span>nível pleno+</span>
+    <span>CLRS como base</span>
+    <span>traces visuais</span>
+    <span>exemplos reais</span>
+    <span>exercícios com análise</span>
+  </div>
+</section>
+
+<div class="layout">
+<aside class="toc">
+  <div class="toc-title">// sumário ordenado por pré-requisitos</div>
+  <p>Cada aula depende das anteriores. Siga na ordem para construir uma base sólida antes de avançar.</p>
+  <span class="toc-section">fundamentos</span>
+  <ol>
+    <li><a href="#complexidade">1. Complexidade Algorítmica</a></li>
+    <li><a href="#big-o">2. Notação Assintótica: Big-O, Ω e Θ</a></li>
+    <li><a href="#big-o-calculo">3. Como calcular Big-O passo a passo</a></li>
+    <li><a href="#recursao">4. Recursão e Dividir para Conquistar</a></li>
+  </ol>
+  <span class="toc-section">estruturas lineares</span>
+  <ol start="5">
+    <li><a href="#arrays">5. Arrays e Vetores Dinâmicos</a></li>
+    <li><a href="#listas">6. Listas Encadeadas</a></li>
+    <li><a href="#pilhas">7. Pilhas (Stacks)</a></li>
+    <li><a href="#filas">8. Filas, Deques e Filas de Prioridade</a></li>
+  </ol>
+  <span class="toc-section">estruturas não-lineares</span>
+  <ol start="9">
+    <li><a href="#hash">9. Tabelas Hash</a></li>
+    <li><a href="#arvores-binarias">10. Árvores Binárias de Busca</a></li>
+    <li><a href="#arvores-balanceadas">11. Árvores Balanceadas (AVL e Red-Black)</a></li>
+    <li><a href="#heaps">12. Heaps e Filas de Prioridade</a></li>
+  </ol>
+  <span class="toc-section">ordenação</span>
+  <ol start="13">
+    <li><a href="#insertion-sort">13. Insertion Sort</a></li>
+    <li><a href="#merge-sort">14. Merge Sort</a></li>
+    <li><a href="#quick-sort">15. Quick Sort</a></li>
+    <li><a href="#sorting-comparison">16. Comparativo de Ordenação e Limites Teóricos</a></li>
+  </ol>
+  <span class="toc-section">grafos e técnicas avançadas</span>
+  <ol start="17">
+    <li><a href="#grafos">17. Grafos, DFS e BFS</a></li>
+    <li><a href="#dp">18. Programação Dinâmica</a></li>
+    <li><a href="#greedy">19. Algoritmos Gulosos</a></li>
+  </ol>
+  <span class="toc-section">consolidação</span>
+  <ol start="20">
+    <li><a href="#benchmark">20. Benchmark e Análise Empírica</a></li>
+    <li><a href="#fechamento">21. Como Escolher a Estrutura Certa</a></li>
+    <li><a href="#desafios-entrevista">22. Problemas Estilo Entrevista</a></li>
+    <li><a href="#exercicios-abertos">23. Exercícios Abertos de Análise</a></li>
+    <li><a href="#trilha-estudo">24. Trilha de Estudo e Referências</a></li>
+  </ol>
+</aside>
+
+<main>
+<!-- ═══════════════════ SEÇÃO 1: COMPLEXIDADE ═══════════════════ -->
+<section id="complexidade">
+  <div class="lesson-card">
+    <div class="section-label">// 01 — fundamento</div>
+    <h2><span class="num">§1</span>Complexidade Algorítmica e Intuição de Custo</h2>
+
+    <p>Complexidade algorítmica é a disciplina que quantifica o custo de uma solução em função do tamanho da entrada. Não estamos falando de milissegundos — estamos falando de <em>como o custo escala</em>. Um algoritmo que leva 0.5ms para 100 registros pode levar 50 segundos para 1 milhão se sua complexidade for quadrática. E pode levar 5ms se for linear.</p>
+
+    <p>Na prática, essa análise responde à pergunta que mais importa em engenharia: <strong>"minha solução aguenta crescer?"</strong>. Não basta passar nos testes com dados de QA. Precisa sobreviver em produção quando a base de clientes quadruplica, quando o Black Friday chega, quando o pipeline de ETL recebe 10x mais dados do que ontem.</p>
+
+    <p>Existem dois eixos fundamentais de custo: tempo (quantas operações) e espaço (quanta memória extra). Muitas vezes existe um trade-off entre os dois — você gasta memória para ganhar velocidade, ou aceita lentidão para economizar RAM. Entender esse trade-off é o que separa código que "funciona" de código que funciona <em>em escala</em>.</p>
+
+    <h3>Os três cenários de análise</h3>
+    <p>Todo algoritmo pode ser analisado em pelo menos três cenários distintos, e confundir esses cenários é um dos erros mais comuns:</p>
+
+    <div class="grid-three">
+      <div class="mini-card">
+        <h4>Melhor caso</h4>
+        <p>A entrada "coopera" com o algoritmo. Ex: insertion sort recebe dados já ordenados e faz apenas <code>n-1</code> comparações. É útil para entender o piso de desempenho, mas raramente é o que importa em produção.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Caso médio</h4>
+        <p>O comportamento esperado sobre entradas "típicas". Exige distribuição probabilística das entradas. O quick sort tem caso médio <code>O(n log n)</code> assumindo pivôs razoáveis. É a análise mais realista, mas a mais difícil de formalizar.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Pior caso</h4>
+        <p>A entrada que maximiza o custo. Quick sort com pivô sempre no menor elemento: <code>O(n²)</code>. É o que importa quando você <strong>não controla</strong> a entrada — APIs públicas, inputs de usuários, dados de parceiros.</p>
+      </div>
+    </div>
+
+    <h3>Modelo RAM: como formalizamos o custo</h3>
+    <p>Na análise de algoritmos (CLRS, cap. 2), usamos o <strong>modelo RAM</strong> (Random Access Machine): uma máquina idealizada onde cada instrução simples (soma, comparação, acesso a memória por índice) custa exatamente 1 unidade de tempo. Não estamos medindo clock cycles de x86 — estamos contando operações dominantes.</p>
+
+    <p>Isso permite comparar algoritmos independente da máquina, da linguagem e do compilador. Quando dizemos que a busca binária faz <code>⌊log₂ n⌋ + 1</code> comparações no pior caso, esse número vale tanto para C quanto para Python — o que muda é a constante real por operação, mas o padrão de crescimento é o mesmo.</p>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 caso real — o relatório que derrubou a API</div>
+      <p>Um sistema financeiro gerava relatórios comparando cada transação com todas as outras para detectar duplicatas. Com 1.000 transações, levava 200ms. Com 50.000, levava <strong>8 minutos</strong>. O problema: o algoritmo era <code>O(n²)</code>. A solução: indexar por hash da transação e reduzir para <code>O(n)</code>. O relatório de 50.000 registros passou a levar 300ms. Esse é o tipo de bug que a análise de complexidade previne <em>antes</em> de chegar em produção.</p>
+    </div>
+
+    <h3>Operações dominantes vs. operações constantes</h3>
+    <p>Quando analisamos um algoritmo, focamos nas <strong>operações dominantes</strong> — aquelas que crescem com a entrada. Uma função que faz 5 atribuições fixas e depois percorre um array de <code>n</code> elementos tem custo <code>5 + n</code>. Para <code>n</code> grande, o <code>5</code> é irrelevante. Por isso simplificamos para <code>O(n)</code>.</p>
+
+    <p>Mas atenção: "irrelevante para a análise assintótica" não significa "irrelevante na prática". Se dois algoritmos são <code>O(n)</code> mas um faz <code>2n</code> operações e outro faz <code>50n</code>, o segundo é 25x mais lento. Big-O diz que ambos escalam igual — constantes são para benchmarks, não para teoria.</p>
+
+    <h3>Como pensar antes de implementar</h3>
+    <div class="grid-three">
+      <div class="mini-card"><h4>Pergunta 1</h4><p>Eu preciso olhar <strong>todos</strong> os dados ou consigo descartar subconjuntos? Se consigo descartar metade a cada passo, provavelmente tenho logaritmo.</p></div>
+      <div class="mini-card"><h4>Pergunta 2</h4><p>Estou repetindo a mesma computação sobre os mesmos dados? Se sim, posso cachear (memoização) ou pré-processar (tabela auxiliar).</p></div>
+      <div class="mini-card"><h4>Pergunta 3</h4><p>Qual é a operação mais frequente do meu sistema: leitura, escrita, busca, ordenação? A estrutura deve ser otimizada para essa operação.</p></div>
+    </div>
+
+    <h3>Exemplo calculado: custo prático de O(n²) vs O(n log n)</h3>
+    <p>Vamos colocar números reais para sentir a diferença:</p>
+    <table>
+      <tr><th>n (registros)</th><th>O(n log n) — operações</th><th>O(n²) — operações</th><th>Fator de diferença</th></tr>
+      <tr><td>1.000</td><td>~10.000</td><td>1.000.000</td><td>100×</td></tr>
+      <tr><td>10.000</td><td>~133.000</td><td>100.000.000</td><td>750×</td></tr>
+      <tr><td>100.000</td><td>~1.700.000</td><td>10.000.000.000</td><td>5.882×</td></tr>
+      <tr><td>1.000.000</td><td>~20.000.000</td><td>1.000.000.000.000</td><td>50.000×</td></tr>
+    </table>
+    <p>Se cada operação leva 1 nanosegundo: o algoritmo <code>O(n log n)</code> com 1 milhão de registros termina em ~20ms. O <code>O(n²)</code> leva ~16 minutos. A tabela não mente.</p>
+
+    <div class="callout tip">
+      <div class="callout-title">💡 fixação essencial</div>
+      <p>Sempre que escrever um loop dentro de outro loop sobre os mesmos dados, pergunte: "eu realmente preciso comparar cada par?". Se a resposta for "não, basta saber se já vi esse valor", você provavelmente pode trocar o loop interno por um acesso a hash — de <code>O(n²)</code> para <code>O(n)</code>.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="complexidade">
+        <div class="question" data-answer="1" data-explain="Percorrer toda a coleção uma vez gera custo proporcional a n. Cada elemento é visitado exatamente uma vez, sem loops aninhados.">
+          <p>1. Se um algoritmo visita cada elemento exatamente uma vez, qual crescimento é o mais provável?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="complexidade_q0" value="0"><span>O(log n)</span></label>
+            <label class="option"><input type="radio" name="complexidade_q0" value="1"><span>O(n)</span></label>
+            <label class="option"><input type="radio" name="complexidade_q0" value="2"><span>O(n²)</span></label>
+            <label class="option"><input type="radio" name="complexidade_q0" value="3"><span>O(1)</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="2" data-explain="A repetição de trabalho sobre os mesmos dados é a raiz da maioria dos gargalos algorítmicos. Identificar loops redundantes é a habilidade número 1.">
+          <p>2. Qual pergunta mais ajuda a prever gargalos?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="complexidade_q1" value="0"><span>Qual framework foi usado</span></label>
+            <label class="option"><input type="radio" name="complexidade_q1" value="1"><span>Quantos usuários o sistema tem</span></label>
+            <label class="option"><input type="radio" name="complexidade_q1" value="2"><span>Quantas vezes repito operações sobre os mesmos dados</span></label>
+            <label class="option"><input type="radio" name="complexidade_q1" value="3"><span>Qual banco de dados é utilizado</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="3" data-explain="O pior caso garante que nenhuma entrada pode degradar além de um limite conhecido. Para APIs públicas, onde você não controla a entrada, isso é crítico.">
+          <p>3. Por que análise de pior caso é tão relevante para APIs públicas?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="complexidade_q2" value="0"><span>Porque o melhor caso é sempre o mais comum</span></label>
+            <label class="option"><input type="radio" name="complexidade_q2" value="1"><span>Porque APIs públicas sempre recebem dados ordenados</span></label>
+            <label class="option"><input type="radio" name="complexidade_q2" value="2"><span>Porque constantes dominam em produção</span></label>
+            <label class="option"><input type="radio" name="complexidade_q2" value="3"><span>Porque você não controla quais entradas o consumidor vai enviar</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 2: BIG-O ═══════════════════ -->
+<section id="big-o">
+  <div class="lesson-card">
+    <div class="section-label">// 02 — notação</div>
+    <h2><span class="num">§2</span>Notação Assintótica: Big-O, Ω e Θ</h2>
+
+    <p>Big-O não é "a complexidade" — é um <em>limite superior assintótico</em>. Quando dizemos <code>f(n) = O(g(n))</code>, estamos dizendo: "existe uma constante <code>c</code> e um ponto <code>n₀</code> a partir do qual <code>f(n) ≤ c · g(n)</code>". Em outras palavras, <code>g(n)</code> é um teto para o crescimento de <code>f(n)</code>.</p>
+
+    <p>O CLRS (cap. 3) define três notações fundamentais que muitos cursos simplificam demais:</p>
+
+    <div class="grid-three">
+      <div class="mini-card">
+        <h4>O (Big-O) — limite superior</h4>
+        <p><code>f(n) = O(g(n))</code> se ∃ c > 0, n₀ > 0 tal que f(n) ≤ c·g(n) para todo n ≥ n₀. Diz "no máximo cresce assim". É o mais usado porque dá garantias de pior caso.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Ω (Big-Omega) — limite inferior</h4>
+        <p><code>f(n) = Ω(g(n))</code> se ∃ c > 0, n₀ > 0 tal que f(n) ≥ c·g(n) para todo n ≥ n₀. Diz "no mínimo cresce assim". Útil para provar lower bounds — que um problema <em>não pode</em> ser resolvido mais rápido.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Θ (Theta) — limite justo</h4>
+        <p><code>f(n) = Θ(g(n))</code> quando f é tanto O(g) quanto Ω(g). Diz "cresce exatamente nessa taxa". Merge sort é <code>Θ(n log n)</code> — sempre, em qualquer entrada.</p>
+      </div>
+    </div>
+
+    <div class="callout deep">
+      <div class="callout-title">🔬 por que a distinção importa</div>
+      <p>Dizer que insertion sort é <code>O(n²)</code> é correto mas impreciso. O melhor caso é <code>Θ(n)</code> e o pior caso é <code>Θ(n²)</code>. Já o merge sort é <code>Θ(n log n)</code> em todos os casos — a entrada não influencia a classe de complexidade. Quando alguém diz "Quick sort é O(n log n)", está informalmente dizendo "no caso médio". O pior caso é <code>O(n²)</code>. Essa precisão pode mudar decisões arquiteturais.</p>
+    </div>
+
+    <h3>Hierarquia de crescimento — memorize esta ordem</h3>
+    <p>Da mais lenta para a mais rápida em termos de crescimento:</p>
+    <pre data-lang="hierarquia"><code>O(1) ⊂ O(log n) ⊂ O(√n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2ⁿ) ⊂ O(n!)</code></pre>
+
+    <h3>Tabela de referência completa</h3>
+    <table class="complexity-table">
+      <tr><th>Notação</th><th>Nome</th><th>Exemplo clássico</th><th>Viável para n =</th></tr>
+      <tr><td>O(1)</td><td>Constante</td><td>Acesso por índice em array, lookup em hash (caso médio)</td><td>qualquer</td></tr>
+      <tr><td>O(log n)</td><td>Logarítmico</td><td>Busca binária, operações em árvore balanceada</td><td>qualquer</td></tr>
+      <tr><td>O(n)</td><td>Linear</td><td>Busca sequencial, soma de array</td><td>~10⁸ – 10⁹</td></tr>
+      <tr><td>O(n log n)</td><td>Linearítmico</td><td>Merge sort, heap sort, FFT</td><td>~10⁶ – 10⁷</td></tr>
+      <tr><td>O(n²)</td><td>Quadrático</td><td>Bubble sort, insertion sort (pior caso), comparação par a par</td><td>~10⁴</td></tr>
+      <tr><td>O(n³)</td><td>Cúbico</td><td>Multiplicação de matrizes naive, Floyd-Warshall</td><td>~10³</td></tr>
+      <tr><td>O(2ⁿ)</td><td>Exponencial</td><td>Subconjuntos, força bruta em problemas NP</td><td>~20-25</td></tr>
+      <tr><td>O(n!)</td><td>Fatorial</td><td>Permutações, caixeiro viajante brute force</td><td>~12-15</td></tr>
+    </table>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 como ler a coluna "viável para"</div>
+      <p>Assumindo ~10⁸ operações simples por segundo (referência comum em competições de programação e entrevistas), um algoritmo <code>O(n²)</code> com n = 10⁵ faria 10¹⁰ operações — <strong>100 segundos</strong>. Já um <code>O(n log n)</code> com o mesmo n faz ~1.7×10⁶ operações — <strong>0.017 segundos</strong>. Na prática, linguagens compiladas (C/C++, Rust, Go) ficam próximas de 10⁸-10⁹ ops/s, enquanto linguagens interpretadas (Python) ficam em ~10⁶-10⁷.</p>
+    </div>
+
+    <h3>Análise de complexidade de espaço</h3>
+    <p>Complexidade de espaço segue a mesma lógica, mas conta memória extra (auxiliar). Merge sort usa <code>O(n)</code> de espaço auxiliar (para o array temporário na intercalação). Quick sort in-place usa <code>O(log n)</code> de espaço (profundidade da pilha de recursão). Saber isso influencia decisões reais: em sistemas embarcados com RAM limitada, quick sort in-place pode ser preferível ao merge sort mesmo com pior caso teórico pior.</p>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 aplicações reais da análise</div>
+      <p><strong>PostgreSQL</strong> escolhe automaticamente entre Seq Scan (<code>O(n)</code>), Index Scan (<code>O(log n)</code> com B-tree) e Hash Join (<code>O(n)</code> amortizado) baseado no query planner, que estima custos assintóticos. <strong>Redis</strong> documenta a complexidade de cada comando na própria documentação: <code>GET</code> é O(1), <code>SORT</code> é O(n + m·log(m)). <strong>V8 (Node.js)</strong> usa TimSort para <code>Array.prototype.sort()</code>, garantindo O(n log n) no pior caso.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="big-o">
+        <div class="question" data-answer="2" data-explain="O logaritmo cresce mais devagar que todas as outras opções. log₂(1.000.000) ≈ 20, enquanto n = 1.000.000.">
+          <p>1. Qual dessas complexidades cresce mais devagar?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="big-o_q0" value="0"><span>O(n)</span></label>
+            <label class="option"><input type="radio" name="big-o_q0" value="1"><span>O(n²)</span></label>
+            <label class="option"><input type="radio" name="big-o_q0" value="2"><span>O(log n)</span></label>
+            <label class="option"><input type="radio" name="big-o_q0" value="3"><span>O(n log n)</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="0" data-explain="Big-O captura o termo dominante quando n tende ao infinito. Constantes multiplicativas não mudam a classe — 3n e 100n são ambos O(n).">
+          <p>2. Por que ignoramos constantes em Big-O?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="big-o_q1" value="0"><span>Porque o foco é o padrão de crescimento assintótico</span></label>
+            <label class="option"><input type="radio" name="big-o_q1" value="1"><span>Porque constantes nunca afetam nada na prática</span></label>
+            <label class="option"><input type="radio" name="big-o_q1" value="2"><span>Porque a CPU não importa</span></label>
+            <label class="option"><input type="radio" name="big-o_q1" value="3"><span>Porque Big-O mede design visual</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="1" data-explain="Θ(n log n) significa que merge sort tem esse custo tanto no melhor quanto no pior caso. Diferente do quick sort, a entrada não altera a classe de complexidade.">
+          <p>3. Qual notação indica que merge sort tem custo n log n em TODOS os casos?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="big-o_q2" value="0"><span>O(n log n) — só garante limite superior</span></label>
+            <label class="option"><input type="radio" name="big-o_q2" value="1"><span>Θ(n log n) — limite justo, superior e inferior</span></label>
+            <label class="option"><input type="radio" name="big-o_q2" value="2"><span>Ω(n log n) — só garante limite inferior</span></label>
+            <label class="option"><input type="radio" name="big-o_q2" value="3"><span>o(n log n) — limite superior estrito</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 3: CÁLCULO BIG-O ═══════════════════ -->
+<section id="big-o-calculo">
+  <div class="lesson-card">
+    <div class="section-label">// 03 — análise prática</div>
+    <h2><span class="num">§3</span>Como Calcular Big-O Passo a Passo</h2>
+
+    <p>Calcular Big-O não é adivinhação — é contagem estruturada de trabalho. A habilidade essencial é olhar um bloco de código e responder: "quantas vezes a operação mais cara executa, em função de n?".</p>
+
+    <h3>As 5 regras fundamentais</h3>
+
+    <h4>Regra 1: constantes desaparecem</h4>
+    <pre data-lang="pseudocode"><code>para i de 1 até n
+  x = x + 1       // 1 operação
+  y = y * 2       // 1 operação
+  z = x + y       // 1 operação</code></pre>
+    <p>3 operações por iteração × n iterações = <code>3n</code>. Em Big-O: <code>O(n)</code>.</p>
+
+    <h4>Regra 2: blocos sequenciais somam, e o maior domina</h4>
+    <pre data-lang="pseudocode"><code>// Bloco A: O(n)
+para i de 1 até n
+  fazer algo
+
+// Bloco B: O(n²)
+para i de 1 até n
+  para j de 1 até n
+    fazer algo</code></pre>
+    <p>Total: <code>O(n) + O(n²) = O(n²)</code>. O termo de maior ordem domina.</p>
+
+    <h4>Regra 3: loops aninhados multiplicam</h4>
+    <pre data-lang="pseudocode"><code>para i de 1 até n          // n vezes
+  para j de 1 até m        // m vezes cada
+    operação</code></pre>
+    <p>Total: <code>O(n × m)</code>. Se m = n, então <code>O(n²)</code>. Se m é constante (ex: 5), então <code>O(5n) = O(n)</code>.</p>
+
+    <div class="callout danger">
+      <div class="callout-title">⚠ armadilha clássica</div>
+      <p>Nem todo loop dentro de loop é O(n²). Se o loop interno não depende de n — por exemplo, sempre itera 26 vezes (letras do alfabeto) — o custo é O(26n) = O(n). Olhe sempre o que controla o número de iterações.</p>
+    </div>
+
+    <h4>Regra 4: dividir pela metade a cada passo → logaritmo</h4>
+    <pre data-lang="pseudocode"><code>enquanto n > 1
+  n = n / 2</code></pre>
+    <p>Se n = 1.000.000: precisa de ~20 divisões (log₂ 1.000.000 ≈ 20). Isso é <code>O(log n)</code>.</p>
+
+    <h4>Regra 5: recursão — use a árvore de chamadas ou o Teorema Mestre</h4>
+    <pre data-lang="pseudocode"><code>FUNCAO(n)
+  se n ≤ 1: retornar
+  FUNCAO(n / 2)     // 1 chamada, metade do tamanho
+  FUNCAO(n / 2)     // outra chamada</code></pre>
+    <p>Aqui temos 2 chamadas recursivas, cada uma com n/2, e O(1) de trabalho fora da recursão. Pelo <strong>Teorema Mestre</strong>: T(n) = 2T(n/2) + O(1). Como a = 2, b = 2, f(n) = O(1) e n^(log_b a) = n¹ = n, caímos no caso 1: <code>T(n) = Θ(n)</code>.</p>
+
+    <h3>Teorema Mestre — referência rápida</h3>
+    <p>Para recorrências da forma <code>T(n) = aT(n/b) + O(n^d)</code>:</p>
+    <table>
+      <tr><th>Condição</th><th>Resultado</th><th>Exemplo</th></tr>
+      <tr><td>d < log_b(a)</td><td>Θ(n^(log_b a))</td><td>T(n) = 4T(n/2) + O(n) → Θ(n²)</td></tr>
+      <tr><td>d = log_b(a)</td><td>Θ(n^d · log n)</td><td>T(n) = 2T(n/2) + O(n) → Θ(n log n) ← merge sort</td></tr>
+      <tr><td>d > log_b(a)</td><td>Θ(n^d)</td><td>T(n) = 2T(n/2) + O(n²) → Θ(n²)</td></tr>
+    </table>
+
+    <h3>Trace completo: analisando um algoritmo real</h3>
+    <div class="trace">
+      <span class="trace-title">análise de um Two Sum ingênuo</span>
+<pre><code><span class="dim">// código</span>
+DOIS_SOMA(vetor, alvo)
+  <span class="step">para i de 0 até n-1</span>                    <span class="dim">← n iterações</span>
+    <span class="step">para j de i+1 até n-1</span>                <span class="dim">← em média ≈ n/2 por iteração</span>
+      <span class="highlight">se vetor[i] + vetor[j] == alvo</span>    <span class="dim">← 1 comparação (op. dominante)</span>
+        retornar (i, j)
+
+<span class="dim">// contagem</span>
+Total de comparações = (n-1) + (n-2) + ... + 1 + 0
+                     = n(n-1)/2
+                     = <span class="highlight">O(n²)</span>
+
+<span class="dim">// com hash:</span>
+DOIS_SOMA_HASH(vetor, alvo)
+  mapa = {}
+  para i de 0 até n-1                      <span class="dim">← n iterações</span>
+    complemento = alvo - vetor[i]           <span class="dim">← O(1)</span>
+    se complemento ∈ mapa                   <span class="dim">← O(1) amortizado</span>
+      retornar (mapa[complemento], i)
+    mapa[vetor[i]] = i                      <span class="dim">← O(1) amortizado</span>
+
+Total = <span class="highlight">O(n)</span> tempo, <span class="highlight">O(n)</span> espaço</code></pre>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de análise</div>
+      <div class="question"><p>1. Um algoritmo tem um loop de <code>n</code> e depois um loop aninhado de <code>n × log n</code>. Qual a complexidade total? Justifique.</p></div>
+      <div class="question"><p>2. Analise: <code>T(n) = 3T(n/3) + O(n)</code>. Use o Teorema Mestre para encontrar Θ.</p></div>
+      <div class="question"><p>3. O código abaixo é O(n) ou O(n²)? Explique:<br><code>para i de 0 até n: para j de 0 até 100: operação</code></p></div>
+      <div class="question"><p>4. Um colega diz que binary search é O(n) porque "no pior caso não acha e percorre tudo". Refute com precisão.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 4: RECURSÃO ═══════════════════ -->
+<section id="recursao">
+  <div class="lesson-card">
+    <div class="section-label">// 04 — paradigma</div>
+    <h2><span class="num">§4</span>Recursão e Dividir para Conquistar</h2>
+
+    <p>Recursão não é "uma função que chama a si mesma" — é uma <strong>técnica de decomposição</strong>. Você transforma um problema em subproblemas menores com a mesma estrutura, resolve cada um, e combina os resultados. A função chamar a si mesma é consequência, não definição.</p>
+
+    <p>Dividir para Conquistar (CLRS, cap. 4) é um paradigma algorítmico que formaliza isso em 3 etapas:</p>
+    <ol>
+      <li><strong>Dividir</strong>: quebrar o problema em subproblemas menores.</li>
+      <li><strong>Conquistar</strong>: resolver os subproblemas recursivamente (ou diretamente se são triviais).</li>
+      <li><strong>Combinar</strong>: juntar as soluções parciais na solução final.</li>
+    </ol>
+
+    <h3>Anatomia de uma função recursiva</h3>
+    <p>Toda recursão bem formada precisa de dois componentes obrigatórios:</p>
+    <div class="grid-two">
+      <div class="mini-card">
+        <h4>Caso base</h4>
+        <p>A condição de parada. Sem ela, a recursão é infinita e causa stack overflow. O caso base deve ser alcançável em um número finito de chamadas. Exemplos: array vazio, nó nulo, n ≤ 1.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Caso recursivo</h4>
+        <p>A chamada que reduz o problema. Cada chamada DEVE trabalhar com uma entrada estritamente menor. Se n não diminui, a recursão não converge.</p>
+      </div>
+    </div>
+
+    <h3>O que realmente acontece na memória: a call stack</h3>
+    <p>Cada chamada recursiva cria um <strong>stack frame</strong> — um bloco na memória que guarda as variáveis locais e o endereço de retorno. Se a recursão tem profundidade d, você usa O(d) de espaço na stack. Para merge sort, d = log₂ n. Para uma recursão linear (fatorial), d = n.</p>
+
+    <div class="trace">
+      <span class="trace-title">trace: fatorial(4) na call stack</span>
+<pre><code><span class="step">fatorial(4)</span> → precisa de fatorial(3)     <span class="dim">stack: [f(4)]</span>
+  <span class="step">fatorial(3)</span> → precisa de fatorial(2)   <span class="dim">stack: [f(4), f(3)]</span>
+    <span class="step">fatorial(2)</span> → precisa de fatorial(1) <span class="dim">stack: [f(4), f(3), f(2)]</span>
+      <span class="step">fatorial(1)</span> → <span class="highlight">retorna 1</span>            <span class="dim">← caso base! começa a desempilhar</span>
+    fatorial(2) = 2 × 1 = <span class="highlight">2</span>              <span class="dim">stack: [f(4), f(3)]</span>
+  fatorial(3) = 3 × 2 = <span class="highlight">6</span>                <span class="dim">stack: [f(4)]</span>
+fatorial(4) = 4 × 6 = <span class="highlight">24</span>                  <span class="dim">stack: []</span></code></pre>
+    </div>
+
+    <h3>Tail Call Optimization (TCO)</h3>
+    <p>Quando a chamada recursiva é a <em>última</em> operação da função, compiladores podem reutilizar o mesmo stack frame. Isso transforma O(n) de espaço em O(1). Linguagens como Scheme e Elixir garantem TCO. JavaScript especifica mas poucos engines implementam. Java e Python não fazem TCO — cuidado com recursões profundas nessas linguagens.</p>
+
+    <h3>Dividir para Conquistar — Merge Sort como exemplo canônico</h3>
+    <pre data-lang="pseudocode"><code>MERGE_SORT(arr, inicio, fim)
+  se inicio >= fim                  // caso base: 0 ou 1 elemento
+    retornar
+  meio = (inicio + fim) / 2
+  MERGE_SORT(arr, inicio, meio)     // DIVIDIR + CONQUISTAR esquerda
+  MERGE_SORT(arr, meio+1, fim)      // DIVIDIR + CONQUISTAR direita
+  INTERCALAR(arr, inicio, meio, fim) // COMBINAR</code></pre>
+
+    <p>Recorrência: T(n) = 2T(n/2) + O(n). Pelo Teorema Mestre (caso 2, d = log_b a = 1): <code>Θ(n log n)</code>.</p>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 dividir para conquistar no mundo real</div>
+      <p><strong>MapReduce</strong> (Google/Hadoop) é dividir para conquistar distribuído: divide os dados em partições, processa cada uma em paralelo, e combina os resultados. <strong>FFT</strong> (Fast Fourier Transform) — usada em compressão de áudio (MP3), processamento de imagem, e telecomunicações — é dividir para conquistar que transforma O(n²) em O(n log n). <strong>Strassen</strong> multiplica matrizes n×n em O(n^2.81) em vez de O(n³) usando 7 multiplicações recursivas em vez de 8.</p>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-title">⚠ quando recursão é uma má ideia</div>
+      <p>Fibonacci recursivo ingênuo: <code>fib(n) = fib(n-1) + fib(n-2)</code>. Parece elegante, mas é <code>O(2ⁿ)</code> porque recalcula os mesmos valores exponencialmente. fib(50) faz bilhões de chamadas. Solução: memoização (O(n) tempo e espaço) ou iterativo (O(n) tempo, O(1) espaço). Recursão sem cuidado pode ser a fonte de performance bugs devastadores.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="recursao">
+        <div class="question" data-answer="0" data-explain="Sem caso base, a função não tem como parar — entra em loop infinito e estoura a pilha de chamadas.">
+          <p>1. Qual é o papel do caso base na recursão?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="recursao_q0" value="0"><span>Definir quando a recursão para, evitando chamadas infinitas</span></label>
+            <label class="option"><input type="radio" name="recursao_q0" value="1"><span>Aumentar a memória usada para melhor desempenho</span></label>
+            <label class="option"><input type="radio" name="recursao_q0" value="2"><span>Ordenar o vetor antes de processar</span></label>
+            <label class="option"><input type="radio" name="recursao_q0" value="3"><span>Converter O(n) em O(1) automaticamente</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="0" data-explain="Merge sort é o exemplo canônico de dividir para conquistar: divide em metades, resolve cada uma, e intercala os resultados.">
+          <p>2. Qual algoritmo exemplifica dividir e conquistar por excelência?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="recursao_q1" value="0"><span>Merge sort</span></label>
+            <label class="option"><input type="radio" name="recursao_q1" value="1"><span>Fila de prioridade</span></label>
+            <label class="option"><input type="radio" name="recursao_q1" value="2"><span>Tabela hash</span></label>
+            <label class="option"><input type="radio" name="recursao_q1" value="3"><span>Busca sequencial</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="2" data-explain="Cada chamada recursiva empilha um frame na call stack. A profundidade máxima da recursão determina o uso de memória da pilha, que é O(d) onde d é a profundidade.">
+          <p>3. Qual o impacto direto da profundidade de recursão na memória?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="recursao_q2" value="0"><span>Nenhum — recursão não usa memória extra</span></label>
+            <label class="option"><input type="radio" name="recursao_q2" value="1"><span>Usa O(n²) de memória sempre</span></label>
+            <label class="option"><input type="radio" name="recursao_q2" value="2"><span>Cada nível empilha um frame — profundidade d usa O(d) na stack</span></label>
+            <label class="option"><input type="radio" name="recursao_q2" value="3"><span>Depende apenas do tamanho dos dados, não da profundidade</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════════════ SEÇÃO 5: ARRAYS ═══════════════════ -->
+<section id="arrays">
+  <div class="lesson-card">
+    <div class="section-label">// 05 — estrutura fundamental</div>
+    <h2><span class="num">§5</span>Arrays e Vetores Dinâmicos</h2>
+
+    <p>O array é a estrutura mais fundamental da computação: um bloco contíguo de memória onde cada posição é acessível em O(1) via cálculo aritmético (<code>endereço_base + índice × tamanho_elemento</code>). Essa contiguidade é o que torna arrays rápidos — o processador carrega blocos inteiros para cache L1/L2, e percorrer um array sequencialmente explora essa <strong>localidade espacial</strong> ao máximo.</p>
+
+    <p>O problema de arrays estáticos é tamanho fixo. A solução do mundo real é o <strong>vetor dinâmico</strong> (ArrayList em Java, vector em C++, list em Python, Array em JavaScript): quando o array interno enche, aloca-se um novo com o dobro do tamanho, copia-se tudo, e continua. Cada cópia individual é O(n), mas como ela acontece a cada n inserções, o custo <em>amortizado</em> por inserção é O(1).</p>
+
+    <h3>Análise amortizada — por que append "é O(1)"</h3>
+    <p>Considere n inserções em um vetor dinâmico que dobra de tamanho. Cópias acontecem nos tamanhos 1, 2, 4, 8, ..., n. Total de cópias: 1 + 2 + 4 + ... + n = 2n - 1. Custo total: n inserções + ~2n cópias = ~3n. Custo amortizado: 3n / n = <code>O(1)</code> por operação.</p>
+
+    <table class="complexity-table">
+      <tr><th>Operação</th><th>Array estático</th><th>Vetor dinâmico</th><th>Observação</th></tr>
+      <tr><td>Acesso por índice</td><td>O(1)</td><td>O(1)</td><td>Cálculo de endereço direto</td></tr>
+      <tr><td>Busca por valor</td><td>O(n)</td><td>O(n)</td><td>Sem estrutura extra, varre tudo</td></tr>
+      <tr><td>Inserção no final</td><td>O(1) se há espaço</td><td>O(1) amortizado</td><td>Dobrar + copiar eventual</td></tr>
+      <tr><td>Inserção no meio</td><td>O(n)</td><td>O(n)</td><td>Desloca todos à direita</td></tr>
+      <tr><td>Remoção no meio</td><td>O(n)</td><td>O(n)</td><td>Desloca todos à esquerda</td></tr>
+    </table>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 arrays no mundo real</div>
+      <p><strong>Buffers de rede</strong> (TCP receive buffer) são arrays circulares. <strong>GPU computing</strong> (CUDA/OpenCL) exige dados em arrays contíguos para paralelismo SIMD. <strong>Pandas DataFrames</strong> internamente são arrays NumPy — a performance de data science depende da contiguidade de memória. <strong>SQLite</strong> armazena registros em páginas de 4KB que são essencialmente arrays de bytes. Quando alguém diz "cache-friendly", está falando de arrays.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="arrays">
+        <div class="question" data-answer="2" data-explain="A contiguidade de memória permite acesso O(1) por índice e excelente performance de cache, mas qualquer inserção no meio exige deslocar elementos.">
+          <p>1. Qual é a principal vantagem de dados contíguos em memória?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="arrays_q0" value="0"><span>Inserção rápida em qualquer posição</span></label>
+            <label class="option"><input type="radio" name="arrays_q0" value="1"><span>Ordenação automática</span></label>
+            <label class="option"><input type="radio" name="arrays_q0" value="2"><span>Acesso O(1) por índice e eficiência de cache</span></label>
+            <label class="option"><input type="radio" name="arrays_q0" value="3"><span>Uso mínimo de memória</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="1" data-explain="O custo total de n inserções com fator de crescimento 2 é ~3n (n inserções + ~2n cópias). Dividido por n operações: O(1) amortizado.">
+          <p>2. O que significa "O(1) amortizado" em um vetor dinâmico?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="arrays_q1" value="0"><span>Cada operação individual é sempre O(1)</span></label>
+            <label class="option"><input type="radio" name="arrays_q1" value="1"><span>O custo médio por operação ao longo de n operações converge para O(1)</span></label>
+            <label class="option"><input type="radio" name="arrays_q1" value="2"><span>Significa o mesmo que O(1) mas é mais lento</span></label>
+            <label class="option"><input type="radio" name="arrays_q1" value="3"><span>Funciona só em linguagens compiladas</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 6: LISTAS ENCADEADAS ═══════════════════ -->
+<section id="listas">
+  <div class="lesson-card">
+    <div class="section-label">// 06 — estrutura linear</div>
+    <h2><span class="num">§6</span>Listas Encadeadas</h2>
+
+    <p>Uma lista encadeada armazena elementos em nós dispersos pela memória, cada um apontando para o próximo (e, opcionalmente, o anterior). Essa dispersão tem um custo: péssima localidade de cache. Mas tem um ganho: inserção e remoção em O(1) quando você já tem a referência para o nó.</p>
+
+    <p>Na prática, listas encadeadas puras são raras em código de aplicação moderno — vetores dinâmicos vencem na maioria dos casos por causa de cache. Mas elas são <strong>fundamentais como estrutura interna</strong>: implementam pilhas, filas, buckets de hash tables, listas de adjacência em grafos, e LRU caches (com lista duplamente encadeada + hash map).</p>
+
+    <h3>Simplesmente vs. duplamente encadeada</h3>
+    <div class="grid-two">
+      <div class="mini-card">
+        <h4>Simplesmente encadeada</h4>
+        <p>Cada nó: <code>{valor, proximo}</code>. Percurso só para frente. Remoção de um nó exige referência ao anterior (O(n) para encontrar). Usa menos memória por nó.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Duplamente encadeada</h4>
+        <p>Cada nó: <code>{valor, proximo, anterior}</code>. Percurso em ambas direções. Remoção de qualquer nó com referência direta é O(1). Usada internamente no <strong>LinkedHashMap</strong> (Java), <strong>LRU caches</strong>, e <strong>std::list</strong> (C++).</p>
+      </div>
+    </div>
+
+    <table class="complexity-table">
+      <tr><th>Operação</th><th>Lista encadeada</th><th>Array</th><th>Vencedor</th></tr>
+      <tr><td>Acesso por índice</td><td>O(n)</td><td>O(1)</td><td>Array</td></tr>
+      <tr><td>Inserir no início</td><td>O(1)</td><td>O(n)</td><td>Lista</td></tr>
+      <tr><td>Inserir no meio (com ref.)</td><td>O(1)</td><td>O(n)</td><td>Lista</td></tr>
+      <tr><td>Buscar por valor</td><td>O(n)</td><td>O(n)</td><td>Empate (cache favorece array)</td></tr>
+      <tr><td>Uso de memória</td><td>n × (dados + ponteiro(s))</td><td>n × dados</td><td>Array</td></tr>
+    </table>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 listas encadeadas em produção</div>
+      <p><strong>LRU Cache</strong> (Redis, Memcached, caches de browser): hash map + lista duplamente encadeada. O hash dá O(1) para lookup, a lista mantém ordem de uso recente. <strong>Linux kernel</strong>: a struct <code>list_head</code> é uma lista duplamente encadeada intrusiva usada em todo o kernel para task lists, device drivers, e scheduling. <strong>Blockchain</strong>: cada bloco aponta para o hash do anterior — conceitualmente uma lista encadeada imutável.</p>
+    </div>
+
+    <pre data-lang="pseudocode"><code>INSERIR_NO_INICIO(lista, valor)
+  novo = criar_no(valor)
+  novo.proximo = lista.cabeca
+  lista.cabeca = novo
+
+REMOVER_NO(lista, no)          // lista duplamente encadeada
+  se no.anterior != nulo
+    no.anterior.proximo = no.proximo
+  senão
+    lista.cabeca = no.proximo
+  se no.proximo != nulo
+    no.proximo.anterior = no.anterior</code></pre>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="listas">
+        <div class="question" data-answer="1" data-explain="Nós estão espalhados na memória, então acesso ao i-ésimo elemento requer caminhar nó por nó. Sem contiguidade, sem acesso direto.">
+          <p>1. Qual operação é naturalmente cara em lista encadeada?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="listas_q0" value="0"><span>Inserir no início</span></label>
+            <label class="option"><input type="radio" name="listas_q0" value="1"><span>Acesso por índice</span></label>
+            <label class="option"><input type="radio" name="listas_q0" value="2"><span>Remover a cabeça</span></label>
+            <label class="option"><input type="radio" name="listas_q0" value="3"><span>Criar um nó</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="3" data-explain="O LRU cache combina hash map (lookup O(1)) com lista duplamente encadeada (mover para frente O(1)), resolvendo o problema de evição por uso recente.">
+          <p>2. Qual estrutura combina hash + lista duplamente encadeada?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="listas_q1" value="0"><span>Binary Search Tree</span></label>
+            <label class="option"><input type="radio" name="listas_q1" value="1"><span>Deque</span></label>
+            <label class="option"><input type="radio" name="listas_q1" value="2"><span>Priority Queue</span></label>
+            <label class="option"><input type="radio" name="listas_q1" value="3"><span>LRU Cache</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 7: PILHAS ═══════════════════ -->
+<section id="pilhas">
+  <div class="lesson-card">
+    <div class="section-label">// 07 — estrutura linear</div>
+    <h2><span class="num">§7</span>Pilhas (Stacks)</h2>
+
+    <p>Pilha é uma estrutura LIFO (Last In, First Out): o último elemento inserido é o primeiro removido. As operações são <code>push</code> (empilhar) e <code>pop</code> (desempilhar), ambas O(1).</p>
+
+    <p>O que torna pilhas poderosas não é sua simplicidade — é a quantidade de problemas que se reduzem a "preciso processar as coisas na ordem inversa" ou "preciso manter contexto aninhado".</p>
+
+    <h3>Pilhas no runtime da sua linguagem</h3>
+    <p>Toda linguagem de programação usa uma <strong>call stack</strong> — uma pilha que gerencia frames de execução. Quando uma função é chamada, um frame é empilhado. Quando retorna, o frame é desempilhado. Stack overflow acontece quando a pilha excede o limite (geralmente 1-8 MB). É por isso que recursão muito profunda falha.</p>
+
+    <h3>Aplicações clássicas</h3>
+    <div class="grid-two">
+      <div class="mini-card">
+        <h4>Validação de parênteses</h4>
+        <p>Para cada <code>(</code>, empilhe. Para cada <code>)</code>, desempilhe. Se a pilha está vazia no final e nunca ficou negativa, a expressão é válida. Extensível para <code>{}</code>, <code>[]</code>, tags HTML. <strong>Usado em</strong>: parsers, compiladores, linters, IDEs.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Undo/Redo</h4>
+        <p>Pilha de undo guarda ações. Ao desfazer, move para pilha de redo. Ao refazer, move de volta. <strong>Usado em</strong>: VS Code, Photoshop, Google Docs (simplificado), qualquer editor.</p>
+      </div>
+    </div>
+
+    <h3>Problema clássico: notação pós-fixa (RPN)</h3>
+    <p>Calculadoras HP e a linguagem Forth usam notação pós-fixa. <code>3 4 + 2 ×</code> = (3+4)×2 = 14. O algoritmo: empilhe números, ao encontrar operador, desempilhe dois operandos, calcule, empilhe resultado.</p>
+
+    <div class="trace">
+      <span class="trace-title">trace: avaliando "3 4 + 2 ×" com pilha</span>
+<pre><code>Token: 3  → push(3)           <span class="dim">pilha: [3]</span>
+Token: 4  → push(4)           <span class="dim">pilha: [3, 4]</span>
+Token: +  → pop 4, pop 3      <span class="dim">pilha: []</span>
+           → push(3+4=<span class="highlight">7</span>)     <span class="dim">pilha: [7]</span>
+Token: 2  → push(2)           <span class="dim">pilha: [7, 2]</span>
+Token: ×  → pop 2, pop 7      <span class="dim">pilha: []</span>
+           → push(7×2=<span class="highlight">14</span>)    <span class="dim">pilha: [14]</span>
+Resultado: <span class="highlight">14</span></code></pre>
+    </div>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 pilhas no mundo real</div>
+      <p><strong>Browser history</strong>: botão "voltar" desempilha a página atual. <strong>Git stash</strong>: empilha e desempilha mudanças temporárias. <strong>JVM/V8 call stack</strong>: cada chamada de método empilha um frame. <strong>Algoritmo de Shunting Yard</strong> (Dijkstra): converte expressões infixas em pós-fixas usando duas pilhas — é assim que calculadoras e parsers de expressão funcionam. <strong>DFS iterativo</strong>: substitui recursão por pilha explícita.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="pilhas">
+        <div class="question" data-answer="1" data-explain="Undo precisa recuperar a ação mais recente primeiro — exatamente o comportamento LIFO de uma pilha.">
+          <p>1. Qual cenário exige comportamento LIFO?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="pilhas_q0" value="0"><span>Processar pedidos por ordem de chegada</span></label>
+            <label class="option"><input type="radio" name="pilhas_q0" value="1"><span>Desfazer a última ação (Ctrl+Z)</span></label>
+            <label class="option"><input type="radio" name="pilhas_q0" value="2"><span>Buscar por chave em hash</span></label>
+            <label class="option"><input type="radio" name="pilhas_q0" value="3"><span>Ordenar dados em ordem crescente</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="2" data-explain="A validação de parênteses é o problema canônico de pilha: empilha ao abrir, desempilha ao fechar, verifica match.">
+          <p>2. Qual problema se resolve naturalmente com pilha?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="pilhas_q1" value="0"><span>Encontrar o menor caminho em grafo</span></label>
+            <label class="option"><input type="radio" name="pilhas_q1" value="1"><span>Manter fila de processamento FIFO</span></label>
+            <label class="option"><input type="radio" name="pilhas_q1" value="2"><span>Validar se parênteses estão balanceados</span></label>
+            <label class="option"><input type="radio" name="pilhas_q1" value="3"><span>Ordenar array com merge sort</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 8: FILAS ═══════════════════ -->
+<section id="filas">
+  <div class="lesson-card">
+    <div class="section-label">// 08 — estrutura linear</div>
+    <h2><span class="num">§8</span>Filas, Deques e Filas de Prioridade</h2>
+
+    <p>Fila é FIFO (First In, First Out): o primeiro a entrar é o primeiro a sair. As operações são <code>enqueue</code> (inserir no final) e <code>dequeue</code> (remover do início), ambas O(1) em implementações adequadas (array circular ou lista encadeada).</p>
+
+    <h3>Array circular: a implementação eficiente</h3>
+    <p>Um array com dois ponteiros (<code>head</code> e <code>tail</code>) que "dão a volta" usando módulo. Evita o desperdício de deslocar elementos. É assim que a maioria dos runtimes implementa filas internamente.</p>
+
+    <pre data-lang="pseudocode"><code>ENQUEUE(fila, valor)
+  se fila cheia: expandir ou erro
+  fila.dados[fila.tail] = valor
+  fila.tail = (fila.tail + 1) % fila.capacidade
+
+DEQUEUE(fila)
+  se fila vazia: erro
+  valor = fila.dados[fila.head]
+  fila.head = (fila.head + 1) % fila.capacidade
+  retornar valor</code></pre>
+
+    <h3>Variantes importantes</h3>
+    <div class="grid-three">
+      <div class="mini-card">
+        <h4>Deque (Double-Ended Queue)</h4>
+        <p>Inserção e remoção em ambas as pontas. Pode funcionar como pilha e fila ao mesmo tempo. <code>collections.deque</code> em Python, <code>ArrayDeque</code> em Java.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Fila de prioridade</h4>
+        <p>Não é FIFO — o elemento com maior (ou menor) prioridade sai primeiro. Implementada com heap. Enqueue: O(log n). Dequeue: O(log n). Veremos em detalhes na seção de heaps.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Fila circular</h4>
+        <p>Array com wrap-around. Espaço fixo, sem realocação. Usada em buffers de rede, ring buffers de logging, e sistemas embarcados onde memória é preciosa.</p>
+      </div>
+    </div>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 filas dominam o backend</div>
+      <p><strong>RabbitMQ, Apache Kafka, Amazon SQS, Redis Streams, BullMQ</strong>: toda a arquitetura de mensageria moderna é baseada em filas. Um microsserviço produz mensagens, outro consome. Isso desacopla produtores de consumidores, permite retry, dead-letter queues, e processamento assíncrono. <strong>BFS em grafos</strong> usa fila para explorar nível por nível. <strong>Rate limiting</strong>: fila com token bucket controla throughput. <strong>Print spooler</strong>, <strong>thread pool work queues</strong>, <strong>event loops</strong> (Node.js, browser) — tudo é fila.</p>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-title">💡 conexão com grafos</div>
+      <p>No BFS, a fila armazena "quem foi descoberto mas ainda não processado". Isso garante exploração por camadas: primeiro vizinhos de distância 1, depois distância 2, etc. Essa é a razão pela qual BFS encontra o menor caminho em grafos não ponderados.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="filas">
+        <div class="question" data-answer="1" data-explain="FIFO preserva a ordem de chegada — o primeiro pedido é processado primeiro.">
+          <p>1. Qual cenário combina com fila?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="filas_q0" value="0"><span>Desfazer última ação</span></label>
+            <label class="option"><input type="radio" name="filas_q0" value="1"><span>Processar jobs na ordem em que chegaram</span></label>
+            <label class="option"><input type="radio" name="filas_q0" value="2"><span>Buscar por ID em O(1)</span></label>
+            <label class="option"><input type="radio" name="filas_q0" value="3"><span>Percorrer árvore em profundidade</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="0" data-explain="O array circular usa módulo para wrap-around dos ponteiros, evitando deslocamento de elementos e aproveitando espaço liberado.">
+          <p>2. Como o array circular evita desperdício de espaço?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="filas_q1" value="0"><span>Os ponteiros head/tail voltam ao início usando módulo</span></label>
+            <label class="option"><input type="radio" name="filas_q1" value="1"><span>Comprime os dados automaticamente</span></label>
+            <label class="option"><input type="radio" name="filas_q1" value="2"><span>Aloca memória sob demanda para cada elemento</span></label>
+            <label class="option"><input type="radio" name="filas_q1" value="3"><span>Move elementos para o início a cada dequeue</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════════════ SEÇÃO 9: HASH ═══════════════════ -->
+<section id="hash">
+  <div class="lesson-card">
+    <div class="section-label">// 09 — acesso rápido</div>
+    <h2><span class="num">§9</span>Tabelas Hash</h2>
+
+    <p>Tabela hash é talvez a estrutura mais usada em software real. A ideia: transformar uma chave em um índice de array via <strong>função hash</strong>, permitindo busca, inserção e remoção em <code>O(1)</code> no caso médio. Dict em Python, HashMap em Java, Object/{} e Map em JavaScript, unordered_map em C++.</p>
+
+    <p>O custo disso: não mantém ordem, depende de uma boa função hash, e o pior caso (todas as chaves colidindo) degrada para O(n). Na prática, com hash decente e load factor controlado, o caso médio é O(1).</p>
+
+    <h3>Como funciona internamente</h3>
+    <p>1. A função hash transforma a chave em um inteiro. 2. O inteiro é reduzido ao tamanho do array: <code>índice = hash(chave) % tamanho_array</code>. 3. O elemento é armazenado nesse índice. Se dois elementos caem no mesmo índice, temos uma <strong>colisão</strong>.</p>
+
+    <h3>Tratamento de colisões</h3>
+    <div class="grid-two">
+      <div class="mini-card">
+        <h4>Encadeamento (Chaining)</h4>
+        <p>Cada bucket é uma lista encadeada (ou árvore, como Java 8+ faz quando a lista fica grande). Colisões adicionam ao bucket. Busca: hash + percorrer lista do bucket. Se o load factor (n/capacidade) é mantido baixo (~0.75), as listas são curtas.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Endereçamento aberto (Open Addressing)</h4>
+        <p>Se a posição está ocupada, procura a próxima livre usando uma sequência de probing (linear, quadrático, double hashing). Python dict usa open addressing. Vantagem: melhor localidade de cache. Desvantagem: mais sensível a load factor alto.</p>
+      </div>
+    </div>
+
+    <h3>Load factor e rehashing</h3>
+    <p>Load factor = n / capacidade. Quando ultrapassa ~0.75, a tabela faz <strong>rehashing</strong>: aloca um array maior (geralmente 2×), recalcula todos os hashes, e redistribui. Custo do rehash: O(n). Mas acontece raramente, então o custo amortizado continua O(1) — mesma lógica do vetor dinâmico.</p>
+
+    <div class="callout deep">
+      <div class="callout-title">🔬 por que Java 8 usa árvores nos buckets</div>
+      <p>Antes do Java 8, HashMap usava listas encadeadas em cada bucket. Um atacante podia enviar chaves que colidiam propositalmente (HashDoS), degradando a busca para O(n). A solução: quando um bucket excede 8 elementos, Java converte a lista em uma <strong>árvore red-black</strong>, mantendo O(log n) mesmo sob ataque. Isso é um exemplo real de como análise de pior caso influencia decisões de design.</p>
+    </div>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 hash tables em produção</div>
+      <p><strong>Redis</strong>: o banco inteiro é um hash table gigante (chave → valor). <strong>DNS resolution</strong>: cache de DNS é um hash. <strong>Compiladores</strong>: tabela de símbolos (variáveis, funções) usa hash. <strong>HTTP routing</strong>: frameworks como Express/Fastify mapeiam rotas para handlers via hash. <strong>Caches de CDN</strong>: URL → conteúdo cacheado. <strong>Consistent hashing</strong>: distribui chaves entre servidores em sistemas distribuídos (DynamoDB, Cassandra, Memcached clusters).</p>
+    </div>
+
+    <table class="complexity-table">
+      <tr><th>Operação</th><th>Caso médio</th><th>Pior caso</th><th>Observação</th></tr>
+      <tr><td>Busca</td><td>O(1)</td><td>O(n)</td><td>Pior caso com todas as colisões</td></tr>
+      <tr><td>Inserção</td><td>O(1) amortizado</td><td>O(n)</td><td>Rehash eventual</td></tr>
+      <tr><td>Remoção</td><td>O(1)</td><td>O(n)</td><td>Mesma lógica da busca</td></tr>
+    </table>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="hash">
+        <div class="question" data-answer="1" data-explain="O caso médio com boa função hash e load factor controlado é O(1), mas o pior caso (todas as chaves no mesmo bucket) é O(n).">
+          <p>1. Qual o benefício principal de uma tabela hash?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="hash_q0" value="0"><span>Manter dados em ordem</span></label>
+            <label class="option"><input type="radio" name="hash_q0" value="1"><span>Busca por chave em O(1) amortizado</span></label>
+            <label class="option"><input type="radio" name="hash_q0" value="2"><span>Ordenação automática em O(n log n)</span></label>
+            <label class="option"><input type="radio" name="hash_q0" value="3"><span>Substituir toda árvore balanceada</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="1" data-explain="Colisão: duas chaves distintas produzem o mesmo índice via função hash. É inevitável (pigeonhole principle) e tratada com chaining ou open addressing.">
+          <p>2. O que é colisão em tabela hash?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="hash_q1" value="0"><span>Quando a memória acaba</span></label>
+            <label class="option"><input type="radio" name="hash_q1" value="1"><span>Quando duas chaves distintas mapeiam para o mesmo bucket</span></label>
+            <label class="option"><input type="radio" name="hash_q1" value="2"><span>Quando a fila inverte a ordem</span></label>
+            <label class="option"><input type="radio" name="hash_q1" value="3"><span>Quando o rehash falha</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="3" data-explain="Quando o load factor ultrapassa ~0.75, a tabela realoca um array maior e recalcula os hashes de todas as chaves. Custo O(n), mas amortizado sobre todas as inserções.">
+          <p>3. O que dispara o rehashing?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="hash_q2" value="0"><span>Quando uma busca retorna null</span></label>
+            <label class="option"><input type="radio" name="hash_q2" value="1"><span>A cada inserção</span></label>
+            <label class="option"><input type="radio" name="hash_q2" value="2"><span>Quando a função hash muda</span></label>
+            <label class="option"><input type="radio" name="hash_q2" value="3"><span>Quando o load factor ultrapassa o limiar configurado</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 10: BST ═══════════════════ -->
+<section id="arvores-binarias">
+  <div class="lesson-card">
+    <div class="section-label">// 10 — hierarquia</div>
+    <h2><span class="num">§10</span>Árvores Binárias de Busca</h2>
+
+    <p>Uma árvore binária de busca (BST) é uma estrutura hierárquica onde cada nó tem no máximo dois filhos e mantém a <strong>propriedade BST</strong>: para qualquer nó, todos os valores à esquerda são menores, e todos à direita são maiores.</p>
+
+    <p>Essa propriedade permite busca eficiente: a cada comparação, você elimina uma subárvore inteira. Em uma árvore balanceada, isso dá O(log n). Mas — e esse é o ponto crucial — se a árvore degrada para uma cadeia (inserções em ordem crescente), a busca vira O(n).</p>
+
+    <h3>Percursos — e por que eles importam</h3>
+    <div class="grid-three">
+      <div class="mini-card">
+        <h4>In-order (LNR)</h4>
+        <p>Esquerda → Nó → Direita. Produz elementos em <strong>ordem crescente</strong>. É assim que você "ordena" os dados da BST.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Pre-order (NLR)</h4>
+        <p>Nó → Esquerda → Direita. Útil para <strong>serializar</strong> a árvore (reconstrução posterior).</p>
+      </div>
+      <div class="mini-card">
+        <h4>Post-order (LRN)</h4>
+        <p>Esquerda → Direita → Nó. Útil para <strong>deletar a árvore</strong> (processa filhos antes do pai) e calcular expressões.</p>
+      </div>
+    </div>
+
+    <div class="trace">
+      <span class="trace-title">trace: busca por 6 na BST [8, 3, 10, 1, 6, 9, 14]</span>
+<pre><code>Raiz = 8. Queremos 6.
+  6 < 8 → <span class="step">vai para esquerda</span>          <span class="dim">descartou toda subárvore direita (10, 9, 14)</span>
+  Nó = 3. 6 > 3 → <span class="step">vai para direita</span>    <span class="dim">descartou 1</span>
+  Nó = 6. <span class="highlight">Encontrado!</span>
+
+Comparações: <span class="highlight">3</span>  (em vez de 7 com busca linear)
+Altura da árvore: 3. log₂(7) ≈ 2.8. <span class="dim">Consistente com O(log n).</span></code></pre>
+    </div>
+
+    <h3>Operação de remoção — o caso não-trivial</h3>
+    <p>Remover de uma BST tem 3 cenários: (1) nó folha — simplesmente remove; (2) nó com um filho — substitui pelo filho; (3) <strong>nó com dois filhos</strong> — encontra o sucessor in-order (menor da subárvore direita) ou predecessor in-order (maior da subárvore esquerda), copia seu valor, e remove o sucessor/predecessor.</p>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 BSTs no mundo real</div>
+      <p><strong>DOM (Document Object Model)</strong>: a árvore de elementos HTML é uma árvore com filhos variáveis. <strong>Árvores sintáticas (AST)</strong>: compiladores e transpiladores (Babel, TypeScript, ESLint) representam código como árvores e percorrem com visitors (pre-order, post-order). <strong>Filesystems</strong>: diretórios são árvores n-árias. BSTs puras são raras em produção — quase sempre se usa a versão balanceada (próxima seção).</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="arvores-binarias">
+        <div class="question" data-answer="2" data-explain="Na BST, valores menores que o nó atual vão para a subárvore esquerda. Essa é a propriedade fundamental.">
+          <p>1. Em uma BST, para onde vai um valor menor que o nó atual?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="arvores-binarias_q0" value="0"><span>Para a direita</span></label>
+            <label class="option"><input type="radio" name="arvores-binarias_q0" value="1"><span>Para qualquer lado</span></label>
+            <label class="option"><input type="radio" name="arvores-binarias_q0" value="2"><span>Para a esquerda</span></label>
+            <label class="option"><input type="radio" name="arvores-binarias_q0" value="3"><span>Para a raiz</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="0" data-explain="Inserções em ordem crescente criam uma cadeia linear (degenerada), com altura n em vez de log n. A busca vira O(n).">
+          <p>2. Quando a BST perde eficiência?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="arvores-binarias_q1" value="0"><span>Quando inserções em sequência a desequilibram</span></label>
+            <label class="option"><input type="radio" name="arvores-binarias_q1" value="1"><span>Quando tem mais de 7 nós</span></label>
+            <label class="option"><input type="radio" name="arvores-binarias_q1" value="2"><span>Quando usa dois filhos</span></label>
+            <label class="option"><input type="radio" name="arvores-binarias_q1" value="3"><span>Quando armazena strings</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 11: ÁRVORES BALANCEADAS ═══════════════════ -->
+<section id="arvores-balanceadas">
+  <div class="lesson-card">
+    <div class="section-label">// 11 — hierarquia eficiente</div>
+    <h2><span class="num">§11</span>Árvores Balanceadas (AVL e Red-Black)</h2>
+
+    <p>O problema da BST simples é que a forma depende da ordem de inserção. Árvores balanceadas resolvem isso: após cada inserção/remoção, aplicam <strong>rotações</strong> para manter a altura em O(log n). Isso garante busca, inserção e remoção em O(log n) no <strong>pior caso</strong>.</p>
+
+    <h3>AVL vs. Red-Black — trade-offs reais</h3>
+    <div class="grid-two">
+      <div class="mini-card">
+        <h4>AVL (Adelson-Velsky e Landis)</h4>
+        <p>Regra: a diferença de altura entre subárvores esquerda e direita de qualquer nó é no máximo 1. Mais rígida → árvore mais curta → busca mais rápida. Mas rebalanceia mais em inserções/remoções. <strong>Melhor para</strong>: cenários com muitas leituras e poucas escritas (índices de leitura).</p>
+      </div>
+      <div class="mini-card">
+        <h4>Red-Black</h4>
+        <p>Regra: nós são vermelho/preto, raiz é preta, nenhum vermelho tem filho vermelho, todos os caminhos raiz→folha têm o mesmo número de nós pretos. Menos rígida → ~2× a altura do AVL no pior caso → busca ligeiramente mais lenta. Mas rebalanceia menos. <strong>Melhor para</strong>: cenários com muitas escritas. Usada em <code>TreeMap</code> (Java), <code>std::map</code> (C++), kernel Linux (CFS scheduler).</p>
+      </div>
+    </div>
+
+    <h3>Rotações — a mecânica do rebalanceamento</h3>
+    <p>Uma rotação é uma operação O(1) que muda a estrutura local da árvore sem violar a propriedade BST. Existem 4 tipos: rotação simples à esquerda, simples à direita, dupla esquerda-direita, e dupla direita-esquerda.</p>
+
+    <div class="trace">
+      <span class="trace-title">trace: inserção em AVL com rotação simples à direita</span>
+<pre><code>Inserir 5, 3, 1 em uma AVL vazia:
+
+Passo 1: Inserir 5          5                <span class="dim">fator_bal = 0</span>
+Passo 2: Inserir 3        5                  <span class="dim">fator_bal(5) = 1 (ok)</span>
+                          /
+                         3
+Passo 3: Inserir 1      5                    <span class="dim">fator_bal(5) = <span class="highlight">2 (VIOLAÇÃO!)</span></span>
+                        /
+                       3
+                      /
+                     1
+
+<span class="step">→ Rotação simples à direita no nó 5:</span>
+
+         <span class="highlight">3</span>            <span class="dim">fator_bal(3) = 0 ✓</span>
+        / \           <span class="dim">fator_bal(1) = 0 ✓</span>
+       1   5          <span class="dim">fator_bal(5) = 0 ✓</span>
+
+<span class="dim">Propriedade BST mantida: 1 < 3 < 5 ✓</span></code></pre>
+    </div>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 árvores balanceadas em produção</div>
+      <p><strong>B-trees</strong> (generalização balanceada): usadas em <strong>PostgreSQL, MySQL, SQLite</strong> para índices em disco. Uma B-tree de ordem 100 com 10⁹ registros tem altura ~5 — ou seja, 5 acessos a disco para qualquer busca. <strong>Linux CFS scheduler</strong>: usa red-black tree para organizar processos por tempo de execução virtual. <strong>Java TreeMap/TreeSet</strong>: red-black tree que mantém chaves ordenadas com O(log n) garantido.</p>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-title">💡 quando usar árvore balanceada vs hash</div>
+      <p>Hash: O(1) médio para busca/inserção, mas sem ordem. Árvore balanceada: O(log n), mas mantém ordem — suporta range queries ("todos os registros entre X e Y"), min/max em O(log n), e iteração ordenada. Se você precisa de <code>ORDER BY</code>, predecessor/sucessor, ou range scan, árvore balanceada vence.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="arvores-balanceadas">
+        <div class="question" data-answer="1" data-explain="Controlar a altura garante que busca, inserção e remoção permanecem O(log n) independente da ordem de inserção.">
+          <p>1. Qual o objetivo principal da árvore balanceada?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="arvores-balanceadas_q0" value="0"><span>Eliminar ponteiros</span></label>
+            <label class="option"><input type="radio" name="arvores-balanceadas_q0" value="1"><span>Manter altura O(log n) para garantir operações eficientes</span></label>
+            <label class="option"><input type="radio" name="arvores-balanceadas_q0" value="2"><span>Armazenar apenas inteiros</span></label>
+            <label class="option"><input type="radio" name="arvores-balanceadas_q0" value="3"><span>Substituir tabelas hash</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="1" data-explain="Rotações são operações O(1) que reorganizam nós localmente, mantendo a propriedade BST enquanto corrigem o balanceamento.">
+          <p>2. Qual técnica corrige desequilíbrios?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="arvores-balanceadas_q1" value="0"><span>Rehashing</span></label>
+            <label class="option"><input type="radio" name="arvores-balanceadas_q1" value="1"><span>Rotações</span></label>
+            <label class="option"><input type="radio" name="arvores-balanceadas_q1" value="2"><span>Compressão de dados</span></label>
+            <label class="option"><input type="radio" name="arvores-balanceadas_q1" value="3"><span>Busca sequencial</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 12: HEAPS ═══════════════════ -->
+<section id="heaps">
+  <div class="lesson-card">
+    <div class="section-label">// 12 — prioridade</div>
+    <h2><span class="num">§12</span>Heaps e Filas de Prioridade</h2>
+
+    <p>Heap é uma árvore binária <strong>quase completa</strong> com a propriedade de heap: em um min-heap, cada pai ≤ filhos; em um max-heap, cada pai ≥ filhos. Não é uma BST — os filhos não têm relação esquerda/direita de ordenação. A única garantia é que a raiz contém o mínimo (ou máximo).</p>
+
+    <p>A beleza do heap é que ele é implementado como <strong>array</strong>, sem ponteiros. Para o nó no índice i: pai = <code>⌊(i-1)/2⌋</code>, filho esquerdo = <code>2i+1</code>, filho direito = <code>2i+2</code>.</p>
+
+    <h3>Operações fundamentais</h3>
+    <table class="complexity-table">
+      <tr><th>Operação</th><th>Complexidade</th><th>Mecanismo</th></tr>
+      <tr><td>Peek (ver raiz)</td><td>O(1)</td><td>É o primeiro elemento do array</td></tr>
+      <tr><td>Insert</td><td>O(log n)</td><td>Adiciona no final + sift-up (bubbles up)</td></tr>
+      <tr><td>Extract min/max</td><td>O(log n)</td><td>Troca raiz com último + sift-down (bubbles down)</td></tr>
+      <tr><td>Build heap</td><td>O(n)</td><td>Sift-down de baixo para cima (não O(n log n)!)</td></tr>
+    </table>
+
+    <div class="callout deep">
+      <div class="callout-title">🔬 por que build heap é O(n) e não O(n log n)</div>
+      <p>Intuitivamente: metade dos nós são folhas (não precisam sift-down), 1/4 precisa descer 1 nível, 1/8 precisa descer 2 níveis... A soma: n/4×1 + n/8×2 + n/16×3 + ... = n × Σ(k/2^(k+1)) ≤ 2n = <code>O(n)</code>. Isso é relevante porque permite construir um heap a partir de dados não-ordenados em tempo linear.</p>
+    </div>
+
+    <div class="trace">
+      <span class="trace-title">trace: inserir 3 em min-heap [2, 5, 8, 9, 12]</span>
+<pre><code>Array:     [2, 5, 8, 9, 12]
+Inserir 3: [2, 5, 8, 9, 12, <span class="highlight">3</span>]    <span class="dim">← adicionou no final (índice 5)</span>
+
+Sift-up:
+  Pai de índice 5 = ⌊(5-1)/2⌋ = 2. arr[2] = 8. <span class="step">3 < 8? Sim → troca</span>
+  Array: [2, 5, <span class="highlight">3</span>, 9, 12, 8]
+  
+  Pai de índice 2 = ⌊(2-1)/2⌋ = 0. arr[0] = 2. 3 < 2? Não → <span class="highlight">para.</span>
+
+Resultado: [2, 5, 3, 9, 12, 8]  <span class="dim">← propriedade min-heap mantida ✓</span></code></pre>
+    </div>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 heaps no mundo real</div>
+      <p><strong>Dijkstra</strong>: o algoritmo de menor caminho usa min-heap para extrair o vértice mais próximo em O(log n). <strong>Escalonadores de OS</strong>: Linux CFS usa uma variação. <strong>Median finding em streams</strong>: dois heaps (max-heap para metade inferior, min-heap para metade superior) mantêm a mediana atualizada em O(log n) por inserção — usado em métricas de monitoring (Datadog, Grafana). <strong>Top-K problems</strong>: para os K maiores de N elementos, mantenha um min-heap de tamanho K: O(N log K) em vez de O(N log N). <strong>Huffman encoding</strong> (compressão): usa min-heap para construir a árvore ótima.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="heaps">
+        <div class="question" data-answer="1" data-explain="A propriedade min-heap garante que o menor elemento está sempre na raiz, acessível em O(1).">
+          <p>1. O que um min-heap garante?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="heaps_q0" value="0"><span>Toda a árvore ordenada em profundidade</span></label>
+            <label class="option"><input type="radio" name="heaps_q0" value="1"><span>O menor elemento está na raiz</span></label>
+            <label class="option"><input type="radio" name="heaps_q0" value="2"><span>Busca binária direta em O(log n)</span></label>
+            <label class="option"><input type="radio" name="heaps_q0" value="3"><span>Inserção sempre O(1)</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="0" data-explain="Heap é a implementação natural de fila de prioridade: extract-min/max em O(log n), insert em O(log n), peek em O(1).">
+          <p>2. Qual uso principal combina com heap?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="heaps_q1" value="0"><span>Fila de prioridade (ex: Dijkstra, escalonamento)</span></label>
+            <label class="option"><input type="radio" name="heaps_q1" value="1"><span>Cache de key-value</span></label>
+            <label class="option"><input type="radio" name="heaps_q1" value="2"><span>Validação de parênteses</span></label>
+            <label class="option"><input type="radio" name="heaps_q1" value="3"><span>Undo/redo</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════════════ SEÇÃO 13: INSERTION SORT ═══════════════════ -->
+<section id="insertion-sort">
+  <div class="lesson-card">
+    <div class="section-label">// 13 — ordenação</div>
+    <h2><span class="num">§13</span>Insertion Sort</h2>
+
+    <p>Insertion sort funciona como organizar cartas na mão: percorre da esquerda para direita, e para cada novo elemento, desloca os maiores para abrir espaço e insere na posição correta.</p>
+
+    <pre data-lang="pseudocode"><code>INSERTION_SORT(arr, n)
+  para i de 1 até n-1
+    chave = arr[i]
+    j = i - 1
+    enquanto j >= 0 e arr[j] > chave
+      arr[j+1] = arr[j]      // desloca para direita
+      j = j - 1
+    arr[j+1] = chave          // insere na posição correta</code></pre>
+
+    <div class="trace">
+      <span class="trace-title">trace completo: insertion sort em [5, 2, 4, 6, 1, 3]</span>
+<pre><code>Estado inicial: [<span class="dim">5</span>, 2, 4, 6, 1, 3]
+
+i=1, chave=2: 5>2 → desloca.  [<span class="highlight">2</span>, 5, 4, 6, 1, 3]  <span class="dim">1 comparação, 1 deslocamento</span>
+i=2, chave=4: 5>4 → desloca.  [2, <span class="highlight">4</span>, 5, 6, 1, 3]  <span class="dim">2 comparações, 1 deslocamento</span>
+i=3, chave=6: 5<6 → para.     [2, 4, 5, <span class="highlight">6</span>, 1, 3]  <span class="dim">1 comparação, 0 deslocamentos</span>
+i=4, chave=1: 6,5,4,2 > 1.    [<span class="highlight">1</span>, 2, 4, 5, 6, 3]  <span class="dim">4 comparações, 4 deslocamentos</span>
+i=5, chave=3: 6,5,4 > 3.      [1, 2, <span class="highlight">3</span>, 4, 5, 6]  <span class="dim">4 comparações, 3 deslocamentos</span>
+
+Total: 12 comparações, 9 deslocamentos.
+Para n=6, pior caso seria n(n-1)/2 = 15 comparações.</code></pre>
+    </div>
+
+    <table class="complexity-table">
+      <tr><th>Cenário</th><th>Tempo</th><th>Espaço</th><th>Estável?</th></tr>
+      <tr><td>Melhor (quase ordenado)</td><td>Θ(n)</td><td>O(1)</td><td>Sim</td></tr>
+      <tr><td>Médio</td><td>Θ(n²)</td><td>O(1)</td><td>Sim</td></tr>
+      <tr><td>Pior (ordem reversa)</td><td>Θ(n²)</td><td>O(1)</td><td>Sim</td></tr>
+    </table>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 insertion sort em produção</div>
+      <p><strong>TimSort</strong> (Python, Java, V8): para partições pequenas (< 32-64 elementos), TimSort usa insertion sort porque o overhead é menor que divide-and-conquer. <strong>Introsort</strong> (C++ std::sort): começa com quicksort, muda para heapsort se recursão fica profunda demais, e usa insertion sort para partições pequenas. Em dados <strong>quase ordenados</strong> (ex: log com timestamps levemente fora de ordem), insertion sort é O(n) — melhor que qualquer O(n log n).</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios</div>
+      <div class="quiz" data-quiz="insertion-sort">
+        <div class="question" data-answer="1" data-explain="Dados quase ordenados precisam de poucos deslocamentos, fazendo o while interno executar poucas vezes — complexidade próxima de O(n).">
+          <p>1. Quando insertion sort tem desempenho próximo de O(n)?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="insertion-sort_q0" value="0"><span>Quando os dados estão em ordem reversa</span></label>
+            <label class="option"><input type="radio" name="insertion-sort_q0" value="1"><span>Quando os dados já estão quase ordenados</span></label>
+            <label class="option"><input type="radio" name="insertion-sort_q0" value="2"><span>Quando n é ímpar</span></label>
+            <label class="option"><input type="radio" name="insertion-sort_q0" value="3"><span>Nunca — sempre é O(n²)</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="2" data-explain="Algoritmos híbridos como TimSort usam insertion sort para partições pequenas onde o overhead de recursão não compensa.">
+          <p>2. Por que bibliotecas como TimSort usam insertion sort internamente?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="insertion-sort_q1" value="0"><span>Porque é o algoritmo mais rápido que existe</span></label>
+            <label class="option"><input type="radio" name="insertion-sort_q1" value="1"><span>Porque não usa memória extra</span></label>
+            <label class="option"><input type="radio" name="insertion-sort_q1" value="2"><span>Porque para partições pequenas, tem menos overhead que divide-and-conquer</span></label>
+            <label class="option"><input type="radio" name="insertion-sort_q1" value="3"><span>Porque é mais fácil de implementar</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 14: MERGE SORT ═══════════════════ -->
+<section id="merge-sort">
+  <div class="lesson-card">
+    <div class="section-label">// 14 — ordenação</div>
+    <h2><span class="num">§14</span>Merge Sort</h2>
+
+    <p>Merge sort é o exemplo canônico de dividir para conquistar aplicado à ordenação. Divide o array pela metade, ordena cada metade recursivamente, e intercala (<em>merge</em>) as duas metades ordenadas. Custo: <code>Θ(n log n)</code> em todos os casos. Espaço auxiliar: <code>O(n)</code>.</p>
+
+    <pre data-lang="pseudocode"><code>MERGE_SORT(arr, inicio, fim)
+  se inicio >= fim: retornar
+  meio = (inicio + fim) / 2
+  MERGE_SORT(arr, inicio, meio)
+  MERGE_SORT(arr, meio+1, fim)
+  INTERCALAR(arr, inicio, meio, fim)
+
+INTERCALAR(arr, ini, meio, fim)
+  criar temp[]
+  i = ini, j = meio+1
+  enquanto i <= meio e j <= fim
+    se arr[i] <= arr[j]      // <= garante estabilidade
+      temp.append(arr[i]); i++
+    senão
+      temp.append(arr[j]); j++
+  copiar restantes de i..meio ou j..fim
+  copiar temp de volta para arr[ini..fim]</code></pre>
+
+    <div class="trace">
+      <span class="trace-title">trace: merge sort em [8, 3, 5, 1]</span>
+<pre><code><span class="step">Nível 0:</span> [8, 3, 5, 1]
+         divide em [8, 3] e [5, 1]
+
+<span class="step">Nível 1:</span> [8, 3] divide em [8] e [3]
+         [5, 1] divide em [5] e [1]
+
+<span class="step">Nível 2 (base):</span> [8] e [3] são tamanho 1 → já "ordenados"
+
+<span class="step">Merge:</span> [8] + [3] → compara 3<8 → [<span class="highlight">3, 8</span>]
+       [5] + [1] → compara 1<5 → [<span class="highlight">1, 5</span>]
+
+<span class="step">Merge final:</span> [3, 8] + [1, 5]
+  1 < 3 → pega 1.  temp = [1]
+  3 < 5 → pega 3.  temp = [1, 3]
+  5 < 8 → pega 5.  temp = [1, 3, 5]
+  sobrou 8.         temp = [<span class="highlight">1, 3, 5, 8</span>]
+
+Profundidade: log₂(4) = 2 níveis. Trabalho por nível: n = 4.
+Total: 2 × 4 = 8 = <span class="highlight">n log n</span> ✓</code></pre>
+    </div>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 merge sort em produção</div>
+      <p><strong>External sorting</strong>: quando os dados não cabem na RAM (ex: ordenar 100GB de logs), merge sort externo divide em chunks que cabem na memória, ordena cada um, e intercala os arquivos resultantes usando merge k-way. <strong>Git merge</strong>: a operação de merge de branches é conceitualmente similar — combina duas versões ordenadas de linhas. <strong>Bancos de dados</strong>: merge join no PostgreSQL intercala duas relações pré-ordenadas.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios</div>
+      <div class="quiz" data-quiz="merge-sort">
+        <div class="question" data-answer="2" data-explain="Merge sort é Θ(n log n) em todos os casos — a entrada não influencia a classe de complexidade, apenas constantes.">
+          <p>1. Qual o custo de merge sort no pior caso?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="merge-sort_q0" value="0"><span>O(n²)</span></label>
+            <label class="option"><input type="radio" name="merge-sort_q0" value="1"><span>O(n)</span></label>
+            <label class="option"><input type="radio" name="merge-sort_q0" value="2"><span>O(n log n)</span></label>
+            <label class="option"><input type="radio" name="merge-sort_q0" value="3"><span>O(log n)</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="0" data-explain="A intercalação precisa de um array temporário para combinar as duas metades, usando O(n) de espaço auxiliar.">
+          <p>2. Qual é o trade-off principal de merge sort?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="merge-sort_q1" value="0"><span>Usa O(n) de memória extra</span></label>
+            <label class="option"><input type="radio" name="merge-sort_q1" value="1"><span>Não funciona com strings</span></label>
+            <label class="option"><input type="radio" name="merge-sort_q1" value="2"><span>Pior caso é O(n²)</span></label>
+            <label class="option"><input type="radio" name="merge-sort_q1" value="3"><span>Não é estável</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+
+      <div class="exercise-title" style="margin-top:20px">exercício de trace</div>
+      <div class="question"><p>Execute merge sort em <code>[6, 2, 8, 4, 1, 7]</code>. Desenhe cada nível de divisão e cada etapa de merge com as comparações feitas. Quantas comparações totais foram necessárias?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 15: QUICK SORT ═══════════════════ -->
+<section id="quick-sort">
+  <div class="lesson-card">
+    <div class="section-label">// 15 — ordenação</div>
+    <h2><span class="num">§15</span>Quick Sort</h2>
+
+    <p>Quick sort escolhe um <strong>pivô</strong>, particiona o array em "menores que pivô" e "maiores que pivô", e aplica recursão em cada partição. O pivô fica na posição final correta. Caso médio: <code>O(n log n)</code>. Pior caso: <code>O(n²)</code> (pivô sempre extremo).</p>
+
+    <pre data-lang="pseudocode"><code>QUICK_SORT(arr, lo, hi)
+  se lo >= hi: retornar
+  p = PARTITION(arr, lo, hi)
+  QUICK_SORT(arr, lo, p - 1)
+  QUICK_SORT(arr, p + 1, hi)
+
+PARTITION(arr, lo, hi)              // esquema Lomuto
+  pivot = arr[hi]
+  i = lo - 1
+  para j de lo até hi - 1
+    se arr[j] <= pivot
+      i = i + 1
+      trocar(arr[i], arr[j])
+  trocar(arr[i+1], arr[hi])
+  retornar i + 1</code></pre>
+
+    <div class="trace">
+      <span class="trace-title">trace: partition com pivô = 4 em [7, 2, 1, 6, 8, 5, 3, 4]</span>
+<pre><code>pivot = arr[7] = <span class="highlight">4</span>, i = -1
+
+j=0: arr[0]=7 > 4 → nada.          [7, 2, 1, 6, 8, 5, 3, | 4]  i=-1
+j=1: arr[1]=2 ≤ 4 → i=0, swap.     [<span class="step">2</span>, 7, 1, 6, 8, 5, 3, | 4]  i=0
+j=2: arr[2]=1 ≤ 4 → i=1, swap.     [2, <span class="step">1</span>, 7, 6, 8, 5, 3, | 4]  i=1
+j=3: arr[3]=6 > 4 → nada.
+j=4: arr[4]=8 > 4 → nada.
+j=5: arr[5]=5 > 4 → nada.
+j=6: arr[6]=3 ≤ 4 → i=2, swap.     [2, 1, <span class="step">3</span>, 6, 8, 5, 7, | 4]  i=2
+
+Swap arr[i+1] com pivot: arr[3] ↔ arr[7]
+Resultado: [2, 1, 3, <span class="highlight">4</span>, 8, 5, 7, 6]
+                      ↑ pivot na posição correta!
+Tudo à esquerda ≤ 4. Tudo à direita > 4. ✓</code></pre>
+    </div>
+
+    <h3>Estratégias de pivô</h3>
+    <div class="grid-three">
+      <div class="mini-card"><h4>Primeiro/Último</h4><p>Simples mas perigoso com dados ordenados → O(n²).</p></div>
+      <div class="mini-card"><h4>Aleatório</h4><p>Probabilisticamente evita pior caso. Expectativa: O(n log n).</p></div>
+      <div class="mini-card"><h4>Mediana de 3</h4><p>Pega mediana de (primeiro, meio, último). Boa heurística prática. Usado em muitas libs.</p></div>
+    </div>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 quick sort em produção</div>
+      <p><strong>C qsort()</strong>, <strong>C++ std::sort</strong> (como parte do introsort): quick sort é o core por sua excelente localidade de cache (in-place, sem alocações extras). <strong>Dual-pivot quicksort</strong>: Java 8+ usa uma variante com 2 pivôs que é empiricamente mais rápida — usa 3 partições em vez de 2. Quick sort é preferido sobre merge sort quando espaço auxiliar é caro (sistemas embarcados, aplicações com muita pressão de memória).</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios</div>
+      <div class="quiz" data-quiz="quick-sort">
+        <div class="question" data-answer="2" data-explain="O pivô é o elemento que orienta a partição — depois dela, ele está na posição final correta.">
+          <p>1. O que orienta a partição no quick sort?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="quick-sort_q0" value="0"><span>O primeiro elemento sempre</span></label>
+            <label class="option"><input type="radio" name="quick-sort_q0" value="1"><span>O menor elemento</span></label>
+            <label class="option"><input type="radio" name="quick-sort_q0" value="2"><span>O pivô escolhido</span></label>
+            <label class="option"><input type="radio" name="quick-sort_q0" value="3"><span>A mediana exata</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="0" data-explain="O pior caso de O(n²) acontece quando o pivô sempre divide mal (ex: sempre o menor ou maior), criando partições de tamanho 0 e n-1.">
+          <p>2. Quando quick sort atinge O(n²)?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="quick-sort_q1" value="0"><span>Quando o pivô divide mal repetidamente (ex: dados já ordenados com pivô fixo)</span></label>
+            <label class="option"><input type="radio" name="quick-sort_q1" value="1"><span>Quando os dados são aleatórios</span></label>
+            <label class="option"><input type="radio" name="quick-sort_q1" value="2"><span>Sempre — O(n²) é o custo real</span></label>
+            <label class="option"><input type="radio" name="quick-sort_q1" value="3"><span>Quando usa mediana de 3</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 16: COMPARATIVO DE ORDENAÇÃO ═══════════════════ -->
+<section id="sorting-comparison">
+  <div class="lesson-card">
+    <div class="section-label">// 16 — síntese de ordenação</div>
+    <h2><span class="num">§16</span>Comparativo de Ordenação e Limites Teóricos</h2>
+
+    <p>Uma das provas mais elegantes do CLRS (cap. 8): qualquer algoritmo de ordenação baseado em comparações tem um lower bound de <code>Ω(n log n)</code>. A prova usa árvore de decisão: com n! permutações possíveis, a árvore precisa de ≥ log₂(n!) = Ω(n log n) folhas, logo ≥ Ω(n log n) comparações. Merge sort e heap sort atingem esse limite — são <strong>ótimos</strong>.</p>
+
+    <h3>Tabela comparativa completa</h3>
+    <table class="complexity-table">
+      <tr><th>Algoritmo</th><th>Melhor</th><th>Médio</th><th>Pior</th><th>Espaço</th><th>Estável?</th><th>In-place?</th></tr>
+      <tr><td>Insertion Sort</td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>O(1)</td><td>Sim</td><td>Sim</td></tr>
+      <tr><td>Merge Sort</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>O(n)</td><td>Sim</td><td>Não</td></tr>
+      <tr><td>Quick Sort</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n²)</td><td>O(log n)</td><td>Não*</td><td>Sim</td></tr>
+      <tr><td>Heap Sort</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>O(1)</td><td>Não</td><td>Sim</td></tr>
+      <tr><td>TimSort</td><td>Θ(n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>O(n)</td><td>Sim</td><td>Não</td></tr>
+    </table>
+
+    <h3>Ordenação não-comparativa: quebrando o limite</h3>
+    <p>Algoritmos como <strong>Counting Sort</strong>, <strong>Radix Sort</strong> e <strong>Bucket Sort</strong> não usam comparações — usam propriedades dos dados (inteiros, dígitos, distribuição uniforme). Conseguem O(n) mas com restrições no tipo de input.</p>
+
+    <div class="callout tip">
+      <div class="callout-title">💡 como escolher na prática</div>
+      <p>Não escolha. Use a função <code>sort()</code> da sua linguagem — ela já implementa um algoritmo híbrido otimizado (TimSort em Python/Java/V8, Introsort em C++). Implemente sort customizado apenas quando: (1) dados têm estrutura especial (inteiros pequenos → counting sort); (2) memória é extremamente limitada (heap sort, in-place); (3) dados estão quase ordenados (insertion sort).</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercício de análise</div>
+      <div class="question"><p>Um sistema precisa ordenar 10 milhões de registros. Os dados são inteiros entre 0 e 1000. Qual algoritmo você recomendaria e por quê? Compare com merge sort neste cenário.</p></div>
+      <div class="question"><p>Explique por que quick sort, apesar do pior caso O(n²), é frequentemente mais rápido na prática do que merge sort O(n log n). (Dica: pense em constantes, cache, e alocações de memória.)</p></div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════════════ SEÇÃO 17: GRAFOS ═══════════════════ -->
+<section id="grafos">
+  <div class="lesson-card">
+    <div class="section-label">// 17 — conexões</div>
+    <h2><span class="num">§17</span>Grafos, DFS e BFS</h2>
+
+    <p>Grafo é o modelo computacional para <strong>relações entre entidades</strong>. Vértices (nós) representam entidades; arestas representam conexões. Pode ser direcionado (A→B ≠ B→A) ou não-direcionado. Pode ter pesos nas arestas (distância, custo, latência).</p>
+
+    <h3>Representações na memória</h3>
+    <div class="grid-two">
+      <div class="mini-card">
+        <h4>Matriz de adjacência</h4>
+        <p>Array 2D onde <code>M[i][j] = 1</code> se existe aresta i→j. Espaço: O(V²). Verifica aresta em O(1). Ruim para grafos esparsos (a maioria dos grafos reais). Bom para grafos densos e Floyd-Warshall.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Lista de adjacência</h4>
+        <p>Array de listas: <code>adj[i]</code> contém todos os vizinhos de i. Espaço: O(V + E). Iterar vizinhos é rápido. Padrão em 90% dos casos. É o que frameworks como Neo4j usam internamente.</p>
+      </div>
+    </div>
+
+    <h3>DFS — Busca em Profundidade</h3>
+    <p>DFS explora o mais fundo possível antes de voltar (backtrack). Usa pilha (explícita ou via recursão). Complexidade: <code>O(V + E)</code>.</p>
+
+    <pre data-lang="pseudocode"><code>DFS(grafo, inicio)
+  pilha = [inicio]
+  visitados = {inicio}
+  enquanto pilha não vazia
+    v = pilha.pop()
+    processar(v)
+    para cada vizinho u de v
+      se u ∉ visitados
+        visitados.add(u)
+        pilha.push(u)</code></pre>
+
+    <p><strong>Aplicações de DFS</strong>: detecção de ciclos, ordenação topológica (dependências de build, migrations, imports), componentes fortemente conectados (Tarjan, Kosaraju), resolver labirintos, gerar labirintos.</p>
+
+    <h3>BFS — Busca em Largura</h3>
+    <p>BFS explora por camadas: primeiro todos a distância 1, depois distância 2, etc. Usa fila. Complexidade: <code>O(V + E)</code>. Encontra <strong>menor caminho em número de arestas</strong> em grafos não-ponderados.</p>
+
+    <pre data-lang="pseudocode"><code>BFS(grafo, inicio)
+  fila = [inicio]
+  dist = {inicio: 0}
+  enquanto fila não vazia
+    v = fila.dequeue()
+    para cada vizinho u de v
+      se u ∉ dist
+        dist[u] = dist[v] + 1
+        fila.enqueue(u)
+  retornar dist</code></pre>
+
+    <div class="trace">
+      <span class="trace-title">trace: BFS a partir de A no grafo A-B, A-C, B-D, C-D, D-E</span>
+<pre><code>Fila: [A]        dist = {A: 0}
+Pop A → vizinhos B, C
+Fila: [B, C]     dist = {A:0, <span class="step">B:1, C:1</span>}
+
+Pop B → vizinho D
+Fila: [C, D]     dist = {..., <span class="step">D:2</span>}
+
+Pop C → vizinho D (já visitado, ignora)
+Fila: [D]
+
+Pop D → vizinho E
+Fila: [E]        dist = {..., <span class="step">E:3</span>}
+
+Resultado: A(0), B(1), C(1), D(2), E(3)
+<span class="highlight">Menor caminho de A até E: 3 arestas</span></code></pre>
+    </div>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 grafos dominam o software moderno</div>
+      <p><strong>Google Maps / Waze</strong>: Dijkstra (BFS + pesos) ou A* para rotas. <strong>LinkedIn / Facebook</strong>: "pessoas que você talvez conheça" = BFS de profundidade 2-3 no grafo social. <strong>Package managers</strong> (npm, pip, cargo): resolvem dependências com ordenação topológica (DFS). <strong>Git</strong>: commits formam um DAG (grafo dirigido acíclico); merge base usa LCA (Lowest Common Ancestor). <strong>Kubernetes</strong>: dependências entre pods/services são um grafo. <strong>Neo4j, Amazon Neptune</strong>: bancos de grafos para queries como "amigos de amigos que compraram X".</p>
+    </div>
+
+    <h3>Dijkstra — menor caminho com pesos</h3>
+    <p>Para grafos com pesos não-negativos, Dijkstra estende BFS usando uma <strong>min-heap</strong> (fila de prioridade). Complexidade: <code>O((V + E) log V)</code> com heap binário.</p>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios</div>
+      <div class="quiz" data-quiz="grafos">
+        <div class="question" data-answer="1" data-explain="BFS usa fila para garantir exploração por camadas, o que é essencial para encontrar menores caminhos em grafos não-ponderados.">
+          <p>1. Qual estrutura auxilia BFS?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="grafos_q0" value="0"><span>Pilha</span></label>
+            <label class="option"><input type="radio" name="grafos_q0" value="1"><span>Fila</span></label>
+            <label class="option"><input type="radio" name="grafos_q0" value="2"><span>Hash table</span></label>
+            <label class="option"><input type="radio" name="grafos_q0" value="3"><span>Array ordenado</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="1" data-explain="BFS explora por camadas e encontra o caminho com menor número de arestas. DFS não garante isso — pode encontrar um caminho mais longo primeiro.">
+          <p>2. Qual algoritmo encontra menor caminho em grafo não-ponderado?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="grafos_q1" value="0"><span>DFS</span></label>
+            <label class="option"><input type="radio" name="grafos_q1" value="1"><span>BFS</span></label>
+            <label class="option"><input type="radio" name="grafos_q1" value="2"><span>Insertion sort</span></label>
+            <label class="option"><input type="radio" name="grafos_q1" value="3"><span>Heapify</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+
+      <div class="exercise-title" style="margin-top:20px">exercício de trace</div>
+      <div class="question"><p>Dado o grafo: A→B(4), A→C(1), C→B(2), B→D(1), C→D(5). Execute Dijkstra a partir de A. Mostre a fila de prioridade e as distâncias atualizadas a cada passo. Qual o menor caminho de A até D?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 18: PROGRAMAÇÃO DINÂMICA ═══════════════════ -->
+<section id="dp">
+  <div class="lesson-card">
+    <div class="section-label">// 18 — técnica avançada</div>
+    <h2><span class="num">§18</span>Programação Dinâmica</h2>
+
+    <p>Programação Dinâmica (DP) resolve problemas com <strong>subestrutura ótima</strong> (solução ótima contém soluções ótimas dos subproblemas) e <strong>subproblemas sobrepostos</strong> (os mesmos subproblemas aparecem várias vezes). A ideia: resolver cada subproblema uma única vez e armazenar o resultado.</p>
+
+    <h3>Top-Down (Memoização) vs. Bottom-Up (Tabulação)</h3>
+    <div class="grid-two">
+      <div class="mini-card">
+        <h4>Top-Down</h4>
+        <p>Recursão normal + cache (dict/array). Resolve sob demanda — só calcula subproblemas necessários. Mais natural de escrever. Pode causar stack overflow se muitos subproblemas.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Bottom-Up</h4>
+        <p>Preenche tabela iterativamente, dos casos base até o resultado final. Sem recursão, sem risco de stack overflow. Geralmente mais eficiente em memória (pode otimizar para O(1) se só depende dos últimos valores).</p>
+      </div>
+    </div>
+
+    <h3>Exemplo canônico: Fibonacci</h3>
+    <pre data-lang="pseudocode"><code>// Ingênuo: O(2ⁿ) — NUNCA use isso
+FIB_NAIVE(n)
+  se n <= 1: retornar n
+  retornar FIB_NAIVE(n-1) + FIB_NAIVE(n-2)
+
+// Top-Down com memoização: O(n) tempo, O(n) espaço
+FIB_MEMO(n, cache)
+  se n em cache: retornar cache[n]
+  cache[n] = FIB_MEMO(n-1, cache) + FIB_MEMO(n-2, cache)
+  retornar cache[n]
+
+// Bottom-Up: O(n) tempo, O(1) espaço
+FIB_ITER(n)
+  a, b = 0, 1
+  para i de 2 até n
+    a, b = b, a + b
+  retornar b</code></pre>
+
+    <h3>Problema clássico: mochila 0/1 (Knapsack)</h3>
+    <p>Dados n itens com peso e valor, e uma capacidade W: maximize o valor total sem exceder o peso. Solução DP: <code>dp[i][w] = max(dp[i-1][w], dp[i-1][w-peso[i]] + valor[i])</code>. Complexidade: <code>O(nW)</code>.</p>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 DP no mundo real</div>
+      <p><strong>Autocomplete</strong>: edit distance (Levenshtein) entre strings é DP — "você quis dizer..." do Google usa isso. <strong>Diff de texto</strong> (git diff, VS Code diff): Longest Common Subsequence é DP. <strong>Roteamento de rede</strong>: Bellman-Ford (menor caminho com pesos negativos) é DP. <strong>Compiladores</strong>: alocação de registradores. <strong>Bioinformática</strong>: alinhamento de sequências DNA (Needleman-Wunsch). <strong>Precificação de opções</strong>: modelo binomial em finanças.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios</div>
+      <div class="question"><p>1. O Fibonacci recursivo naive recalcula fib(3) quantas vezes ao computar fib(6)? Desenhe a árvore de chamadas para verificar.</p></div>
+      <div class="question"><p>2. Dado o problema: "subir escada de n degraus, podendo pular 1 ou 2 degraus". Quantas formas existem? Identifique: (a) subestrutura ótima, (b) subproblemas sobrepostos, (c) recorrência, (d) implemente bottom-up.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 19: GULOSOS ═══════════════════ -->
+<section id="greedy">
+  <div class="lesson-card">
+    <div class="section-label">// 19 — técnica avançada</div>
+    <h2><span class="num">§19</span>Algoritmos Gulosos</h2>
+
+    <p>Algoritmos gulosos (greedy) fazem a escolha <strong>localmente ótima</strong> em cada etapa, esperando que leve ao ótimo global. Nem sempre funciona — mas quando funciona, é mais simples e eficiente que DP.</p>
+
+    <p>Para um problema admitir solução gulosa, precisa ter: (1) <strong>propriedade gulosa</strong> (escolha local leva ao ótimo global) e (2) <strong>subestrutura ótima</strong>.</p>
+
+    <h3>Exemplos clássicos</h3>
+    <div class="grid-three">
+      <div class="mini-card">
+        <h4>Troco de moedas</h4>
+        <p>Moedas: [1, 5, 10, 25]. Para dar troco de 41: pega 25, pega 10, pega 5, pega 1. Funciona para sistemas monetários "canônicos". <strong>Não funciona</strong> para moedas arbitrárias (ex: [1, 3, 4] para 6: guloso dá 4+1+1=3 moedas, ótimo é 3+3=2 moedas → precisa de DP).</p>
+      </div>
+      <div class="mini-card">
+        <h4>Seleção de atividades</h4>
+        <p>Maximize número de atividades não-sobrepostas. Ordena por fim e pega a próxima compatível. Greedy ótimo, provado no CLRS.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Huffman Coding</h4>
+        <p>Compressão de dados. Constrói árvore de codificação combinando os dois menores. Usado em GZIP, JPEG, MP3. Greedy + min-heap.</p>
+      </div>
+    </div>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 greedy no mundo real</div>
+      <p><strong>Dijkstra</strong> é guloso — sempre expande o vértice mais próximo. <strong>Kruskal e Prim</strong> (árvore geradora mínima): escolhem aresta mais barata a cada passo. Usados em design de redes de telecomunicação, redes elétricas. <strong>Scheduling</strong>: SJF (Shortest Job First) é greedy — minimiza tempo médio de espera. <strong>Compressão</strong>: Huffman coding está em todo lugar (ZIP, PNG, DEFLATE).</p>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-title">⚠ quando greedy falha</div>
+      <p>Greedy falha quando a escolha local não garante ótimo global. O caixeiro viajante, mochila 0/1, e muitos problemas de otimização combinatória não admitem solução gulosa. Sempre pergunte: "existe um contraexemplo onde a escolha gulosa não é ótima?". Se sim, considere DP ou outra abordagem.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios</div>
+      <div class="question"><p>1. Para moedas [1, 3, 4] e valor 6: mostre que greedy dá resultado subótimo. Qual seria a solução DP?</p></div>
+      <div class="question"><p>2. Um servidor recebe jobs com deadlines e lucros. Cada job leva 1 unidade de tempo. Maximize o lucro. Descreva a estratégia gulosa e prove que funciona.</p></div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════════════ SEÇÃO 20: BENCHMARK ═══════════════════ -->
+<section id="benchmark">
+  <div class="lesson-card">
+    <div class="section-label">// 20 — experimentação</div>
+    <h2><span class="num">§20</span>Benchmark e Análise Empírica</h2>
+
+    <p>Análise assintótica diz como o custo <em>escala</em>. Benchmark diz como ele se <em>comporta</em> na sua máquina, com seus dados, na sua linguagem. Ambos são necessários. Big-O sem benchmark é teoria sem validação. Benchmark sem Big-O é medição sem modelo.</p>
+
+    <h3>Metodologia de benchmark confiável</h3>
+    <ol>
+      <li><strong>Warm up</strong>: execute a função algumas vezes antes de medir (JIT compilation, cache warming).</li>
+      <li><strong>Múltiplas execuções</strong>: use mediana (não média) de ≥ 10 execuções para cada tamanho.</li>
+      <li><strong>Varie entradas</strong>: aleatório, ordenado, reverso, duplicatas, distribuição não-uniforme.</li>
+      <li><strong>Escale exponencialmente</strong>: teste n = 100, 1.000, 10.000, 100.000, 1.000.000.</li>
+      <li><strong>Isole o algoritmo</strong>: não meça geração de dados junto com execução.</li>
+    </ol>
+
+    <h3>Como inferir complexidade a partir de medições</h3>
+    <table>
+      <tr><th>Quando n dobra...</th><th>Tempo aproximadamente...</th><th>Complexidade provável</th></tr>
+      <tr><td>n: 1K → 2K</td><td>fica quase igual</td><td>O(1) ou O(log n)</td></tr>
+      <tr><td>n: 1K → 2K</td><td>dobra</td><td>O(n)</td></tr>
+      <tr><td>n: 1K → 2K</td><td>dobra e pouco (~2.2×)</td><td>O(n log n)</td></tr>
+      <tr><td>n: 1K → 2K</td><td>quadruplica</td><td>O(n²)</td></tr>
+      <tr><td>n: 1K → 2K</td><td>8× mais lento</td><td>O(n³)</td></tr>
+    </table>
+
+    <div class="callout tip">
+      <div class="callout-title">💡 fórmula para estimar empiricamente</div>
+      <p>Meça tempo T₁ para n₁ e T₂ para n₂. O expoente da complexidade é: <code>k ≈ log(T₂/T₁) / log(n₂/n₁)</code>. Se k ≈ 1 → O(n). Se k ≈ 2 → O(n²). Se k ≈ 0 → O(log n). Essa heurística funciona surpreendentemente bem para validar análise teórica.</p>
+    </div>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 ferramentas de benchmark</div>
+      <p><strong>Python</strong>: <code>timeit</code>, <code>pytest-benchmark</code>. <strong>JavaScript</strong>: <code>performance.now()</code>, Benchmark.js. <strong>Java</strong>: JMH (Java Microbenchmark Harness) — o padrão ouro. <strong>Go</strong>: <code>testing.B</code> nativo. <strong>Rust</strong>: Criterion.rs. <strong>Databases</strong>: <code>EXPLAIN ANALYZE</code> no PostgreSQL mostra custo real vs. estimado do query planner.</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios</div>
+      <div class="question"><p>1. Um algoritmo leva 10ms para n=10.000 e 40ms para n=20.000. Qual a complexidade provável? Mostre o cálculo.</p></div>
+      <div class="question"><p>2. Por que um algoritmo O(n²) pode ser mais rápido que um O(n log n) para n < 50? Cite dois fatores.</p></div>
+      <div class="question"><p>3. Monte uma metodologia para comparar quick sort vs merge sort em TypeScript. Que tipos de entrada você testaria e por quê?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 21: ESCOLHA ═══════════════════ -->
+<section id="fechamento">
+  <div class="lesson-card">
+    <div class="section-label">// 21 — síntese</div>
+    <h2><span class="num">§21</span>Como Escolher a Estrutura ou Algoritmo Certo</h2>
+
+    <p>A maturidade em estruturas de dados aparece quando você para de escolher por hábito e começa a escolher por <strong>operação dominante, padrão de acesso, e restrições de sistema</strong>.</p>
+
+    <h3>Framework de decisão</h3>
+    <table>
+      <tr><th>Necessidade</th><th>Estrutura</th><th>Complexidade</th><th>Trade-off</th></tr>
+      <tr><td>Busca por chave</td><td>Hash table</td><td>O(1) médio</td><td>Sem ordem, colisões</td></tr>
+      <tr><td>Busca + ordem</td><td>Árvore balanceada</td><td>O(log n)</td><td>Mais lento que hash para lookup</td></tr>
+      <tr><td>Min/Max rápido</td><td>Heap</td><td>O(1) peek, O(log n) insert/extract</td><td>Sem busca arbitrária</td></tr>
+      <tr><td>FIFO</td><td>Fila</td><td>O(1) enqueue/dequeue</td><td>Sem acesso aleatório</td></tr>
+      <tr><td>LIFO</td><td>Pilha</td><td>O(1) push/pop</td><td>Sem acesso aleatório</td></tr>
+      <tr><td>Acesso por índice</td><td>Array</td><td>O(1)</td><td>Inserção no meio é O(n)</td></tr>
+      <tr><td>Inserções frequentes no meio</td><td>Lista encadeada</td><td>O(1) com referência</td><td>Sem acesso por índice</td></tr>
+      <tr><td>Relações entre entidades</td><td>Grafo</td><td>Depende do algoritmo</td><td>Pode ser caro em espaço</td></tr>
+    </table>
+
+    <div class="callout tip">
+      <div class="callout-title">💡 perguntas que revelam a estrutura certa</div>
+      <p>1. Qual operação é feita com mais frequência? 2. Preciso de ordem ou não? 3. Qual o tamanho esperado dos dados? 4. Preciso de persistência em disco ou é in-memory? 5. Há requisito de concorrência? 6. A solução precisa funcionar no pior caso ou "quase sempre" é suficiente?</p>
+    </div>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de seleção</div>
+      <div class="quiz" data-quiz="fechamento">
+        <div class="question" data-answer="0" data-explain="Hash table é a resposta canônica para busca por chave em O(1) amortizado.">
+          <p>1. Qual estrutura para "buscar rapidamente por ID de usuário"?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="fechamento_q0" value="0"><span>Hash table</span></label>
+            <label class="option"><input type="radio" name="fechamento_q0" value="1"><span>Array ordenado</span></label>
+            <label class="option"><input type="radio" name="fechamento_q0" value="2"><span>Fila</span></label>
+            <label class="option"><input type="radio" name="fechamento_q0" value="3"><span>DFS</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="question" data-answer="1" data-explain="Heap é a implementação natural de fila de prioridade — extract-min em O(log n) garante processar sempre o mais urgente primeiro.">
+          <p>2. Para processar itens por prioridade (ex: escalonador de OS)?</p>
+          <div class="answers">
+            <label class="option"><input type="radio" name="fechamento_q1" value="0"><span>Lista encadeada</span></label>
+            <label class="option"><input type="radio" name="fechamento_q1" value="1"><span>Heap (fila de prioridade)</span></label>
+            <label class="option"><input type="radio" name="fechamento_q1" value="2"><span>Pilha</span></label>
+            <label class="option"><input type="radio" name="fechamento_q1" value="3"><span>Merge sort</span></label>
+          </div><div class="feedback"></div>
+        </div>
+        <div class="quiz-actions"><button class="btn primary" onclick="checkQuiz(this)">Validar respostas</button><button class="btn" onclick="shuffleQuiz(this)">Rotacionar alternativas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 22: PROBLEMAS ENTREVISTA ═══════════════════ -->
+<section id="desafios-entrevista">
+  <div class="lesson-card">
+    <div class="section-label">// 22 — raciocínio</div>
+    <h2><span class="num">§22</span>Problemas Estilo Entrevista — Com Análise Completa</h2>
+
+    <p>Em entrevistas técnicas, o que importa não é só "resolver" — é verbalizar o raciocínio: identificar a estrutura do problema, propor solução bruta, otimizar, analisar complexidade, e discutir edge cases.</p>
+
+    <h3>Problema 1 — Two Sum</h3>
+    <p><strong>Enunciado</strong>: dado vetor de inteiros e um alvo, retorne os índices dos dois números que somam ao alvo.</p>
+    <div class="grid-two">
+      <div class="mini-card">
+        <h4>Brute force</h4>
+        <p>Dois loops: O(n²) tempo, O(1) espaço. Compara todos os pares.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Hash map</h4>
+        <p>Um loop + hash: O(n) tempo, O(n) espaço. Para cada número, verifica se o complemento já foi visto.</p>
+      </div>
+    </div>
+    <p><strong>Edge cases</strong>: números negativos, duplicatas, nenhuma solução, array com 2 elementos.</p>
+
+    <h3>Problema 2 — Válida Parênteses</h3>
+    <p><strong>Enunciado</strong>: string com <code>()[]{}</code>. Verifique se está balanceada.</p>
+    <p><strong>Estrutura</strong>: pilha. Push ao abrir. Pop ao fechar e verifica match. O(n) tempo, O(n) espaço. <strong>Edge case</strong>: string vazia (válida), apenas fechamentos, mistura incorreta.</p>
+
+    <h3>Problema 3 — Menor caminho em grade</h3>
+    <p><strong>Enunciado</strong>: grade m×n com obstáculos. Menor número de passos de (0,0) até (m-1,n-1).</p>
+    <p><strong>Estrutura</strong>: BFS. Cada célula é um vértice, vizinhos são as 4 direções. BFS garante menor caminho em grafo não-ponderado. O(m×n).</p>
+
+    <h3>Problema 4 — K maiores elementos</h3>
+    <p><strong>Enunciado</strong>: dado array de n números, retorne os k maiores.</p>
+    <div class="grid-two">
+      <div class="mini-card">
+        <h4>Ordenar tudo</h4>
+        <p>O(n log n). Funciona mas faz trabalho desnecessário.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Min-heap de tamanho k</h4>
+        <p>O(n log k). Mantém heap dos k maiores. Para cada elemento, se > topo do heap, substitui. Muito melhor quando k << n.</p>
+      </div>
+    </div>
+
+    <h3>Problema 5 — LRU Cache</h3>
+    <p><strong>Enunciado</strong>: implemente cache com capacidade fixa. <code>get(key)</code> e <code>put(key, value)</code> em O(1). Quando cheio, remove o menos recentemente usado.</p>
+    <p><strong>Estrutura</strong>: hash map + lista duplamente encadeada. Hash dá O(1) para lookup. Lista mantém ordem de uso. Move para frente ao acessar. Remove do final ao eviçar.</p>
+
+    <div class="exercise-box">
+      <div class="exercise-title">exercícios de análise</div>
+      <div class="question"><p>Para cada problema acima, responda: (a) Qual é a solução bruta e sua complexidade? (b) Qual é a solução otimizada? (c) Qual estrutura de dados é chave? (d) Qual edge case pode quebrar sua implementação? (e) Escreva o pseudocódigo da solução otimizada.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 23: EXERCÍCIOS ABERTOS ═══════════════════ -->
+<section id="exercicios-abertos">
+  <div class="lesson-card">
+    <div class="section-label">// 23 — consolidação</div>
+    <h2><span class="num">§23</span>Exercícios Abertos de Análise</h2>
+
+    <p>Estes exercícios exigem justificativa. A resposta certa sem argumento vale menos do que uma resposta errada bem raciocinada.</p>
+
+    <div class="question"><p>1. <strong>Quick sort vs Merge sort</strong>: Explique por que quick sort pode ser excelente na média mas terrível no pior caso. Em que cenário você usaria merge sort obrigatoriamente?</p></div>
+
+    <div class="question"><p>2. <strong>BFS vs DFS</strong>: Compare em uso de memória, tipo de problema ideal, e implemente cada um iterativamente (sem recursão).</p></div>
+
+    <div class="question"><p>3. <strong>Árvore balanceada vs Hash</strong>: um banco de dados precisa suportar queries como <code>WHERE age BETWEEN 18 AND 35</code>. Por que hash não serve e árvore balanceada (B-tree) resolve?</p></div>
+
+    <div class="question"><p>4. <strong>Design de sistema</strong>: um sistema precisa inserir ~10.000 eventos/segundo, consultar por ID, e periodicamente extrair os 100 mais recentes. Proponha estrutura(s) e justifique complexidade de cada operação.</p></div>
+
+    <div class="question"><p>5. <strong>Caching</strong>: quando caching piora ao invés de ajudar? Descreva pelo menos dois cenários reais e explique a mecânica (thrashing, invalidação, overhead de consistência).</p></div>
+
+    <div class="question"><p>6. <strong>Fibonacci com DP</strong>: escreva as versões naive, top-down e bottom-up. Calcule o número exato de chamadas recursivas para fib(10) na versão naive. Compare com o número de operações na bottom-up.</p></div>
+
+    <div class="question"><p>7. <strong>Análise de código real</strong>: analise a complexidade do seguinte código e sugira otimização:<br><code>para cada usuario em usuarios:<br>&nbsp;&nbsp;para cada pedido em todos_pedidos:<br>&nbsp;&nbsp;&nbsp;&nbsp;se pedido.user_id == usuario.id: processar(pedido)</code></p></div>
+
+    <div class="callout tip">
+      <div class="callout-title">💡 como responder bem</div>
+      <p>Sempre mencione: (1) complexidade de tempo e espaço; (2) trade-offs; (3) por que a alternativa é pior; (4) edge cases; (5) como testaria empiricamente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SEÇÃO 24: TRILHA DE ESTUDO ═══════════════════ -->
+<section id="trilha-estudo">
+  <div class="lesson-card">
+    <div class="section-label">// 24 — organização</div>
+    <h2><span class="num">§24</span>Trilha de Estudo e Referências</h2>
+
+    <h3>Sequência recomendada de estudo</h3>
+    <table>
+      <tr><th>Fase</th><th>Temas</th><th>Objetivo</th><th>Tempo estimado</th></tr>
+      <tr><td>1. Base</td><td>Complexidade, Big-O, cálculo de Big-O</td><td>Pensar em custo antes de implementar</td><td>1-2 semanas</td></tr>
+      <tr><td>2. Estruturas lineares</td><td>Arrays, listas, pilhas, filas</td><td>Dominar CRUD em estruturas fundamentais</td><td>2-3 semanas</td></tr>
+      <tr><td>3. Recursão</td><td>Recursão, dividir para conquistar</td><td>Pensar em decomposição de problemas</td><td>1-2 semanas</td></tr>
+      <tr><td>4. Estruturas não-lineares</td><td>Hash, BST, árvores balanceadas, heaps</td><td>Consulta eficiente, prioridade, ordenação</td><td>3-4 semanas</td></tr>
+      <tr><td>5. Ordenação</td><td>Insertion, merge, quick, comparativo</td><td>Entender trade-offs e limites teóricos</td><td>2 semanas</td></tr>
+      <tr><td>6. Grafos</td><td>DFS, BFS, Dijkstra</td><td>Modelar relações e encontrar caminhos</td><td>2-3 semanas</td></tr>
+      <tr><td>7. Técnicas avançadas</td><td>DP, Greedy</td><td>Resolver problemas de otimização</td><td>3-4 semanas</td></tr>
+      <tr><td>8. Consolidação</td><td>Benchmark, escolha, problemas, exercícios</td><td>Integrar tudo e defender decisões</td><td>contínuo</td></tr>
+    </table>
+
+    <h3>Referências essenciais</h3>
+    <div class="grid-two">
+      <div class="mini-card">
+        <h4>Livros</h4>
+        <ul>
+          <li><strong>CLRS</strong> — Introduction to Algorithms (Cormen et al.): a bíblia. Rigoroso e completo.</li>
+          <li><strong>Algorithm Design Manual</strong> (Skiena): mais prático, com "war stories" reais.</li>
+          <li><strong>Algorithms</strong> (Sedgewick & Wayne): excelente para implementações em Java.</li>
+          <li><strong>Grokking Algorithms</strong> (Bhargava): visual e acessível, bom como primeiro contato.</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>Plataformas de prática</h4>
+        <ul>
+          <li><strong>LeetCode</strong>: padrão da indústria para entrevistas. Foque em Easy/Medium primeiro.</li>
+          <li><strong>NeetCode.io</strong>: roadmap organizado por tópico com soluções em vídeo.</li>
+          <li><strong>Codeforces</strong>: competições — bom para quem quer ir além.</li>
+          <li><strong>Visualgo.net</strong>: visualizações animadas de cada estrutura e algoritmo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Método de estudo que realmente funciona</h3>
+    <ol>
+      <li><strong>Leia a teoria</strong> — entenda o "porquê", não decore o "como".</li>
+      <li><strong>Implemente do zero</strong> — sem copiar. Errar aqui é aprender.</li>
+      <li><strong>Teste com edge cases</strong> — vazio, 1 elemento, duplicatas, extremos.</li>
+      <li><strong>Analise complexidade</strong> — calcule T(n) e S(n) para sua implementação.</li>
+      <li><strong>Compare com alternativas</strong> — por que essa estrutura e não outra?</li>
+      <li><strong>Ensine alguém</strong> — a melhor forma de solidificar é explicar.</li>
+    </ol>
+
+    <div class="callout world">
+      <div class="callout-title">🌍 estratégia de longo prazo</div>
+      <p>Estruturas de dados não são conteúdo de prova — são ferramentas de engenharia que você usará por toda a carreira. Cada vez que escolher um HashMap em vez de um array por intuição, ou propor um índice B-tree para um query lento, ou identificar que um loop aninhado é o gargalo, estará usando esse conhecimento. O investimento é permanente.</p>
+    </div>
+  </div>
+</section>
+</main></div>
+<footer>Estruturas de Dados e Algoritmos — Edição Aprofundada v6. Material baseado no CLRS com exemplos reais de engenharia de software. Construído para desenvolvedores que querem entender o "porquê".</footer>
+<script>
+function checkQuiz(button) {
+  const quiz = button.closest('.quiz');
+  const questions = quiz.querySelectorAll('.question');
+  questions.forEach((question) => {
+    const selected = question.querySelector('input[type="radio"]:checked');
+    const feedback = question.querySelector('.feedback');
+    const correct = question.dataset.answer;
+    const explain = question.dataset.explain;
+    if (!selected) {
+      feedback.className = 'feedback err';
+      feedback.textContent = 'Selecione uma alternativa. ' + explain;
+      return;
+    }
+    if (selected.value === correct) {
+      feedback.className = 'feedback ok';
+      feedback.textContent = '✓ Correto. ' + explain;
+    } else {
+      feedback.className = 'feedback err';
+      feedback.textContent = '✗ Incorreto. ' + explain;
+    }
+  });
+}
+function shuffleQuiz(button) {
+  const quiz = button.closest('.quiz');
+  const questions = quiz.querySelectorAll('.question');
+  questions.forEach((question, questionIndex) => {
+    const answers = question.querySelector('.answers');
+    const labels = Array.from(answers.querySelectorAll('.option'));
+    const selected = question.querySelector('input[type="radio"]:checked');
+    const selectedText = selected ? selected.parentElement.innerText.trim() : null;
+    const correctIndex = Number(question.dataset.answer);
+    const correctText = labels[correctIndex].innerText.trim();
+    for (let i = labels.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [labels[i], labels[j]] = [labels[j], labels[i]];
+    }
+    answers.innerHTML = '';
+    labels.forEach((label, newIndex) => {
+      const input = label.querySelector('input');
+      input.name = input.name.split('_')[0] + '_q' + questionIndex;
+      input.checked = selectedText && label.innerText.trim() === selectedText;
+      answers.appendChild(label);
+      if (label.innerText.trim() === correctText) question.dataset.answer = String(newIndex);
+    });
+    const feedback = question.querySelector('.feedback');
+    feedback.className = 'feedback';
+    feedback.textContent = '';
+  });
+}
+</script>
+</body></html>
